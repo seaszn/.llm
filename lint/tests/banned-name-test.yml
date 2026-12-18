@@ -1,0 +1,10 @@
+id: banned-name
+valid:
+- 'fn utils() {}'
+- 'fn check(values: Set) -> bool { values.is_subset(&other) }'
+invalid:
+- 'struct Builtins;'
+- 'enum Kind { Subset }'
+- 'fn check() { let helpers = Vec::new(); }'
+- 'fn parse(dumper: Dumper) {}'
+- 'struct Walker { to_json: bool }'

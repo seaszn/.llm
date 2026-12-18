@@ -1,0 +1,11 @@
+id: generic-bound-in-where
+valid:
+  - 'struct Resolver<L> where L: Loader { loader: L }'
+  - 'fn resolve<L: Loader>(loader: L) {}'
+  - "struct Ast<'a> { source: &'a Source }"
+  - 'struct Window<const N: usize, T = f64> { values: [T; N] }'
+invalid:
+  - 'struct Resolver<L: Loader> { loader: L }'
+  - "struct Resolver<'a, L: Loader + 'a> { loader: &'a L }"
+  - "struct Ast<'a: 'b, 'b> { source: &'a Source }"
+  - 'enum Slot<K: Indicator> { Held(K) }'

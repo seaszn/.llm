@@ -1,0 +1,5 @@
+id: macro-in-macros-file
+valid:
+  - 'fn options() {}'
+invalid:
+  - 'macro_rules! options { () => {}; }'

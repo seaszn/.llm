@@ -1,0 +1,24 @@
+id: generic-bound-in-where
+language: rust
+severity: error
+message: "`$PARAM` is bounded inline on a generic type: state the bound in a `where` clause on the definition."
+note: |
+  A generic struct or enum states its bounds where it is defined, in a `where` clause, so it can't
+  be built around a type that doesn't fit: `struct Resolver<'a, L> where L: Loader`, not
+  `struct Resolver<'a, L: Loader>`. Every `impl` repeats the bounds.
+rule:
+  all:
+    - pattern: $PARAM
+    - any:
+        - kind: type_parameter
+        - kind: lifetime_parameter
+    - has:
+        kind: trait_bounds
+        field: bounds
+    - inside:
+        kind: type_parameters
+        inside:
+          any:
+            - kind: struct_item
+            - kind: enum_item
+            - kind: union_item

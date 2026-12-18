@@ -1,0 +1,21 @@
+id: strum-serialize-variant
+valid:
+  - |
+    #[strum(serialize_all = "snake_case")]
+    enum Sizing { PercentOfEquity }
+  - |
+    enum Error {
+        #[strum(message = "A malformed ratio")]
+        Malformed,
+    }
+invalid:
+  - |
+    enum Sizing {
+        #[strum(serialize = "percent")]
+        PercentOfEquity,
+    }
+  - |
+    enum Sizing {
+        #[strum(to_string = "percent")]
+        PercentOfEquity,
+    }

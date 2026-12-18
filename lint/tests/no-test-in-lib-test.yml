@@ -1,0 +1,6 @@
+id: no-test-in-lib
+valid:
+  - '#[inline(always)] fn add() {}'
+invalid:
+  - '#[cfg(test)] mod tests {}'
+  - '#[test] fn adds() {}'

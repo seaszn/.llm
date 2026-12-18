@@ -1,0 +1,12 @@
+id: snapshot-inline
+language: rust
+severity: error
+message: A snapshot is an `insta` inline snapshot, written as the macro's `@` literal.
+note: |
+  No `.snap` files in the repo. Write the expected text inline:
+  `assert_snapshot!(report.to_string(), @r"…")`. `cargo insta review` fills the literal in.
+rule:
+  kind: macro_invocation
+  regex: '^(insta::)?assert_\w*snapshot!'
+  not:
+    regex: '@'

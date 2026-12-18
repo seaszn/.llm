@@ -1,0 +1,8 @@
+id: snapshot-inline
+valid:
+  - 'fn check() { assert_snapshot!(report.to_string(), @"1 error"); }'
+  - 'fn check() { insta::assert_debug_snapshot!(report, @r#"Report"#); }'
+invalid:
+  - 'fn check() { assert_snapshot!(report.to_string()); }'
+  - 'fn check() { assert_snapshot!("report", report.to_string()); }'
+  - 'fn check() { insta::assert_json_snapshot!(report); }'

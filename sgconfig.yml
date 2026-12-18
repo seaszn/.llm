@@ -1,0 +1,14 @@
+# The conventions clippy can't check, one rule per file, each with a test of what it catches and
+# what it lets through (`pnpm lint` runs `ast-grep test` and `ast-grep scan`). Cargo manifests are
+# TOML, which ast-grep has no grammar for: they are read as bash, whose tree spans a whole file
+# however it parses, and the rules match its text.
+ruleDirs:
+# - .claude/lint/rust
+# - .claude/lint/cargo
+- lint/rust
+- lint/cargo
+testConfigs:
+- testDir: lint/tests
+languageGlobs:
+  bash:
+  - '**/Cargo.toml'

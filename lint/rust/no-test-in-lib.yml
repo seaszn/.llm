@@ -1,0 +1,13 @@
+id: no-test-in-lib
+language: rust
+severity: error
+message: A test doesn't live in `lib/`.
+note: |
+  Tests are outside `lib/`: each crate has one integration-test target (`[[test]]` in its
+  `Cargo.toml`) in `test/`, laid out like its `lib/`, through the public API only. Move this test to
+  the file of `test/` that matches the file of `lib/` it tests, and drop its `#[cfg(test)]` module.
+rule:
+  kind: attribute_item
+  regex: '^#\[(cfg\(test\)|test)\]$'
+files:
+  - '**/lib/**/*.rs'

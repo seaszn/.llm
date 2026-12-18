@@ -1,0 +1,14 @@
+id: abbreviated-module
+language: rust
+severity: error
+message: "`$NAME` is an abbreviation: a module is named for its role in one full word."
+note: |
+  Modules and crates are named after their pipeline role, in one word: `diag` is `reporter`, `ir`
+  is `program`, `vm` is `runtime` (or `machine`), `util` is `utils` (traits or structs, as
+  `SKILL.md` says).
+rule:
+  kind: mod_item
+  has:
+    field: name
+    pattern: $NAME
+    regex: '^(diag|ir|vm|util)$'

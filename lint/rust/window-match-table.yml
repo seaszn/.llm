@@ -1,0 +1,18 @@
+id: window-match-table
+language: rust
+severity: error
+message: A `match` on a length with an arm for each, `$N => …::<$N>`, is a table of one function per window length.
+note: |
+  A fixed window length is a loop written once for any `N`: call `len.unrolled(…)`
+  (`kernels::Fixed`, in `crates/stdlib/lib/kernels/fixed.rs`, the one place that tabulates lengths),
+  and fuse a function's passes through `engine::Blocks`, never a hand-fused loop.
+rule:
+  any:
+    - pattern:
+        context: 'match $X { $N => $F::<$N>($$$ARGS) }'
+        selector: match_arm
+    - pattern:
+        context: 'match $X { $N => $F::<$$$TYPES, $N>($$$ARGS) }'
+        selector: match_arm
+ignores:
+  - crates/stdlib/lib/kernels/fixed.rs

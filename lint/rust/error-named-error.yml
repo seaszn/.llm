@@ -1,0 +1,18 @@
+id: error-named-error
+language: rust
+severity: error
+message: "`$NAME` is an error type: name it `Error`."
+note: |
+  Errors are one enum named `Error` per module, read through its path (`parser::Error`,
+  `ratio::Error`); a crate's main error is at its root. Each variant is a case named for what went
+  wrong, with its data (`Malformed`, `OffGrid`, `LoopCap { id, bar }`), never a struct per error
+  (`RatioError`, `ParseError`).
+rule:
+  any:
+    - kind: struct_item
+    - kind: enum_item
+    - kind: union_item
+  has:
+    field: name
+    pattern: $NAME
+    regex: '.+Errors?$'

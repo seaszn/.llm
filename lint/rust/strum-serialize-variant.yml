@@ -1,0 +1,14 @@
+id: strum-serialize-variant
+language: rust
+severity: error
+message: A variant's text is set by the enum's `serialize_all`, never by its own `#[strum(serialize = …)]`.
+note: |
+  Set the casing once on the enum, `#[strum(serialize_all = "snake_case")]` (`snake_case` for values
+  and functions, as Pine, `PascalCase` for types). A variant that doesn't fit the casing belongs in
+  another type: that is why the namespaces and the classes are types of their own, not variants of
+  `Export`.
+rule:
+  kind: attribute_item
+  regex: 'strum\([^)]*\b(serialize|to_string)\s*='
+  inside:
+    kind: enum_variant_list

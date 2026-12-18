@@ -1,0 +1,43 @@
+id: banned-name
+language: rust
+severity: error
+message: "`$NAME` is a name qbit bans as vague."
+note: |
+  A name says what the thing is. Instead of
+    `builtin` / `builtins`: `stdlib` (qbit's standard library, qstd to scripts), `Intrinsic`, or `kernels`;
+    `subset`: linter;
+    `dumper`, `render`, `to_text`, `ToText`: implement `Display` for the type and call `to_string()`;
+    `to_json`: derive `Serialize`;
+    `into_report`: `impl Into<Report> for Type`, written from the source's side;
+    `helpers`: a `utils.rs` holding traits or structs;
+    `manager`: the domain noun that does the work.
+rule:
+  all:
+    - pattern: $NAME
+    - regex: '(^|_)(builtins?|subset|dumper|helpers?|render|to_text|to_json|into_report|manager)(_|$)|(Builtins?|Subset|Dumper|Helpers?|Render|ToText|ToJson|IntoReport|Manager)'
+    - any:
+        - kind: identifier
+        - kind: type_identifier
+        - kind: field_identifier
+    - any:
+        - inside:
+            field: name
+            any:
+              - kind: function_item
+              - kind: function_signature_item
+              - kind: struct_item
+              - kind: enum_item
+              - kind: union_item
+              - kind: trait_item
+              - kind: type_item
+              - kind: mod_item
+              - kind: const_item
+              - kind: static_item
+              - kind: enum_variant
+              - kind: field_declaration
+              - kind: macro_definition
+        - inside:
+            field: pattern
+            any:
+              - kind: let_declaration
+              - kind: parameter

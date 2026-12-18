@@ -1,0 +1,32 @@
+id: mod-file-logic
+valid:
+  - |
+    mod field;
+    pub use field::Field;
+
+    #[derive(Namespace)]
+    #[namespace("ta")]
+    pub struct Ta;
+  - |
+    pub extern "C" fn qbit_exit() {}
+invalid:
+  - |
+    mod field;
+
+    pub enum Field { Length }
+  - |
+    mod field;
+
+    pub struct Callback { returns: Returning }
+  - |
+    mod field;
+
+    impl Argument for Direction {}
+  - |
+    mod table;
+
+    const N: usize = 128;
+  - |
+    mod pick;
+
+    pub fn pick(a: f64, b: f64) -> f64 { a }

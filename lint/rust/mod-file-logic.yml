@@ -1,0 +1,37 @@
+id: mod-file-logic
+language: rust
+severity: error
+message: "`mod.rs` of a module of several files holds no logic: its doc, its `mod`s and its `pub use`s."
+note: |
+  Move this item into a private file named for the concept it is (`field.rs` for `Field`), declare
+  it with `mod field;` and re-export what callers need with `pub use field::Field;`. A type lives
+  in the file of what uses it, and each type has a file of its own. The one thing a `mod.rs` may
+  define is the unit struct that names the module's namespace or class
+  (`#[derive(Namespace)] pub struct Ta;`).
+rule:
+  all:
+    - any:
+        - kind: function_item
+        - kind: enum_item
+        - kind: union_item
+        - kind: impl_item
+        - kind: trait_item
+        - kind: const_item
+        - kind: static_item
+        - kind: type_item
+        - kind: macro_definition
+        - kind: struct_item
+          has:
+            field: body
+            any:
+              - kind: field_declaration_list
+              - kind: ordered_field_declaration_list
+    - inside:
+        kind: source_file
+        has:
+          kind: mod_item
+files:
+  - '**/mod.rs'
+ignores:
+  - '**/test/**'
+  - crates/macros/lib/mod.rs

@@ -1,0 +1,9 @@
+id: abbreviated-module
+valid:
+  - 'mod utils;'
+  - 'mod reporter;'
+invalid:
+  - 'mod diag;'
+  - 'mod ir;'
+  - 'mod vm;'
+  - 'pub mod util;'

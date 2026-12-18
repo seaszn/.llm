@@ -1,0 +1,7 @@
+id: error-named-error
+valid:
+  - 'enum Error { Malformed, OffGrid }'
+  - 'impl FromStr for Ratio { type Err = Error; }'
+invalid:
+  - 'struct RatioError;'
+  - 'enum ParseError { Malformed }'

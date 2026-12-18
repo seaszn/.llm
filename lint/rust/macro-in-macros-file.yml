@@ -1,0 +1,12 @@
+id: macro-in-macros-file
+language: rust
+severity: error
+message: "A macro is defined in the `macros.rs` of the module that uses it."
+note: |
+  Move this `macro_rules!` into that module's `macros.rs`, never next to structs. It names what it
+  expands to by absolute path (`$crate::stdlib::Type`), and the module re-exports each one
+  (`pub(super) use options;`) for its files to import.
+rule:
+  kind: macro_definition
+ignores:
+  - '**/macros.rs'

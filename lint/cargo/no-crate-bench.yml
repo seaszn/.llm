@@ -1,0 +1,13 @@
+id: no-crate-bench
+language: bash
+severity: error
+message: A crate has no benchmarks of its own.
+note: |
+  Every benchmark lives in `bench`: a Rust one in `bench/runtime/qbit` (qbit's own) or
+  `bench/runtime/rust` (the hand-written baselines), run by `pnpm bench`. Remove this `[[bench]]`
+  and its file, and add the benchmark to `bench/runtime/qbit`.
+rule:
+  kind: program
+  regex: '(?m)^\[\[bench\]\]'
+files:
+  - crates/*/Cargo.toml

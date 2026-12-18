@@ -1,0 +1,8 @@
+id: window-match-table
+valid:
+  - 'fn pick(len: usize) { match len { 1 => first(), _ => other::<8>() } }'
+  - 'fn parity(len: usize) { match len % 2 { 1 => values[len / 2], _ => 0 } }'
+invalid:
+  - 'fn pick(len: usize) { match len { 2 => self.taps::<2>(input), _ => other() } }'
+  - 'fn pick(len: usize) { match len { 3 => Self::fold::<3>(output), _ => other() } }'
+  - 'fn pick(len: usize) { match len { 4 => compiled::<U, 4>(body), _ => other() } }'

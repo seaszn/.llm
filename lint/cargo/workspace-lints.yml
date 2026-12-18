@@ -1,0 +1,16 @@
+id: workspace-lints
+language: bash
+severity: error
+message: A crate takes the workspace's lints.
+note: |
+  The conventions clippy checks are set once under `[workspace.lints]` in the root `Cargo.toml`, and
+  apply to a crate only if its manifest says so. End this `Cargo.toml` with
+    [lints]
+    workspace = true
+rule:
+  kind: program
+  not:
+    regex: '(?m)^\[lints\]\s*\nworkspace = true'
+files:
+  - crates/*/Cargo.toml
+  - bench/runtime/*/Cargo.toml

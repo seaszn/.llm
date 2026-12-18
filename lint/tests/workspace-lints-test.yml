@@ -1,0 +1,18 @@
+id: workspace-lints
+valid:
+  - |
+    [package]
+    name = "qbit-stdlib"
+
+    [lints]
+    workspace = true
+invalid:
+  - |
+    [package]
+    name = "qbit-stdlib"
+  - |
+    [package]
+    name = "qbit-stdlib"
+
+    [lints.clippy]
+    todo = "deny"

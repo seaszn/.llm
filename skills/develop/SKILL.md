@@ -8,7 +8,7 @@ description: The owner's coding style and conventions, independent of any projec
 
 How the owner writes code. Write new code so it already looks like this. This file holds what is
 true in any language; the file of the language at hand gives its forms, and a framework's file
-what the framework adds. A project's own rules (its `CLAUDE.md`) come on top of all of them.
+what the framework adds. A project's own rules (its `AGENTS.md` or `CLAUDE.md`) come on top of all of them.
 
 ## Languages and frameworks
 
@@ -25,8 +25,9 @@ uses:
 
 A framework's file builds on its language's: React's rules come on top of TypeScript's.
 
-This skill comes from the `seaszn` plugin, installed at `${CLAUDE_PLUGIN_ROOT}`: where the files
-above say `${CLAUDE_PLUGIN_ROOT}`, they mean that folder.
+This skill comes from the `seaszn/.llm` repo: in Claude Code the `seaszn` plugin, installed at
+`${CLAUDE_PLUGIN_ROOT}`; for any other agent a clone at `$SEASZN_LLM`. Where the files above say
+`${CLAUDE_PLUGIN_ROOT}`, they mean that folder.
 
 ## Principles
 

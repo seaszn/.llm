@@ -1,4 +1,4 @@
-id: category-file
+id: no-category-file
 language: rust
 severity: error
 message: A file is named for the concept it holds, not for a kind of thing.

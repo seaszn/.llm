@@ -1,4 +1,4 @@
-id: macro-in-macros-file
+id: no-macro-outside-macros-file
 language: rust
 severity: error
 message: "A macro is defined in the `macros.rs` of the module that uses it."

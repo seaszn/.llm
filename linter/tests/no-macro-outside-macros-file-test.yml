@@ -1,4 +1,4 @@
-id: macro-in-macros-file
+id: no-macro-outside-macros-file
 valid:
   - 'fn options() {}'
 invalid:

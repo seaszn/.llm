@@ -1,4 +1,4 @@
-id: workspace-lints
+id: no-missing-workspace-lints
 valid:
   - |
     [package]

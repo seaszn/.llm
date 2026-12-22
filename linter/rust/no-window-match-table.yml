@@ -1,4 +1,4 @@
-id: window-match-table
+id: no-window-match-table
 language: rust
 severity: error
 message: A `match` on a length with an arm for each, `$N => …::<$N>`, is a table of one function per window length.

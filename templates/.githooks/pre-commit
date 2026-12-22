@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lints the staged Rust files and Cargo manifests with the seaszn ast-grep rules, whichever agent or
+# person wrote them. Enable once per clone: `git config core.hooksPath .githooks`.
+config="${SEASZN_LLM:?set SEASZN_LLM to your clone of seaszn/.llm}/sgconfig.yml"
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.rs' '*Cargo.toml')
+[ -z "$files" ] && exit 0
+command -v ast-grep >/dev/null || { echo "pre-commit: ast-grep is not installed (npm i -g @ast-grep/cli)" >&2; exit 1; }
+
+# shortcut: scans the working-tree copy, not the staged one, and splits paths on spaces; stash or use `git show :path` if that bites.
+exec ast-grep scan --color never -c "$config" $files

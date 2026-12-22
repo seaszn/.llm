@@ -1,7 +1,8 @@
 {
     "type": "module",
     "scripts": {
-        "typecheck": "tsc --noEmit -p ."
+        "typecheck": "tsc --noEmit -p .",
+        "test": "ast-grep test --skip-snapshot-tests"
     },
     "devDependencies": {
         "@types/node": "^26.6.12"

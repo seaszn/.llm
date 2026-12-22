@@ -1,4 +1,4 @@
-id: snapshot-inline
+id: no-file-snapshot
 valid:
   - 'fn check() { assert_snapshot!(report.to_string(), @"1 error"); }'
   - 'fn check() { insta::assert_debug_snapshot!(report, @r#"Report"#); }'

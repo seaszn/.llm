@@ -7,11 +7,24 @@ marketplace:
 - `linter/`: ast-grep rules for the conventions clippy can't check, each with a test in
   `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust file and `Cargo.toml` Claude edits
   and hands the findings back to it.
-- `templates/`: files to copy into a new project (`.gitignore`, `.gitattributes`).
+- `templates/`: files to copy into a new project (`.gitignore`, `.gitattributes`, `AGENTS.md`,
+  `.githooks/pre-commit`).
+
+Rule ids name what they forbid: `no-<thing>`, in `linter/<language>/<id>.yml`, tested in
+`linter/tests/<id>-test.yml`.
 
 ## Install
 
-Once per machine, in Claude Code:
+### Any agent
+
+Clone this repo and point `SEASZN_LLM` at the clone. In each project, copy in `templates/AGENTS.md`
+(the instructions file Codex, Cursor, Copilot, Gemini CLI and others read; a `CLAUDE.md` can be
+just `@AGENTS.md`) and `templates/.githooks/`, then run `git config core.hooksPath .githooks` once
+per clone: every commit's Rust files and `Cargo.toml`s are linted, whoever wrote them.
+
+### Claude Code
+
+Once per machine:
 
 ```
 /plugin marketplace add seaszn/.llm
@@ -25,5 +38,5 @@ To try changes before pushing: `claude --plugin-dir <path to this repo>`.
 
 ## Lint
 
-From a project's root: `ast-grep scan -c <this repo>/sgconfig.yml`. In this repo:
-`ast-grep test --skip-snapshot-tests` runs the rules' tests.
+From a project's root: `ast-grep scan -c "$SEASZN_LLM/sgconfig.yml"`. In this repo: `pnpm test`
+runs the rules' tests.

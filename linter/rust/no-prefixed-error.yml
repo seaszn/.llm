@@ -1,4 +1,4 @@
-id: error-named-error
+id: no-prefixed-error
 language: rust
 severity: error
 message: "`$NAME` is an error type: name it `Error`."

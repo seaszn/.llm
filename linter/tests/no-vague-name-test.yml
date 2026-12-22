@@ -1,4 +1,4 @@
-id: banned-name
+id: no-vague-name
 valid:
 - 'fn utils() {}'
 - 'fn check(values: Set) -> bool { values.is_subset(&other) }'

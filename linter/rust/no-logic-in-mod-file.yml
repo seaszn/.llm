@@ -1,4 +1,4 @@
-id: mod-file-logic
+id: no-logic-in-mod-file
 language: rust
 severity: error
 message: "`mod.rs` of a module of several files holds no logic: its doc, its `mod`s and its `pub use`s."

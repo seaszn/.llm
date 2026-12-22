@@ -1,4 +1,4 @@
-id: mod-file-logic
+id: no-logic-in-mod-file
 valid:
   - |
     mod field;

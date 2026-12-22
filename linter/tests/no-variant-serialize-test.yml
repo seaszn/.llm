@@ -1,4 +1,4 @@
-id: strum-serialize-variant
+id: no-variant-serialize
 valid:
   - |
     #[strum(serialize_all = "snake_case")]

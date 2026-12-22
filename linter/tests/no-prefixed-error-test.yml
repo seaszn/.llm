@@ -1,4 +1,4 @@
-id: error-named-error
+id: no-prefixed-error
 valid:
   - 'enum Error { Malformed, OffGrid }'
   - 'impl FromStr for Ratio { type Err = Error; }'

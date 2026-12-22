@@ -1,4 +1,4 @@
-id: generic-bound-in-where
+id: no-inline-generic-bound
 valid:
   - 'struct Resolver<L> where L: Loader { loader: L }'
   - 'fn resolve<L: Loader>(loader: L) {}'

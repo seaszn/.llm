@@ -1,4 +1,4 @@
-id: abbreviated-module
+id: no-abbreviated-module
 language: rust
 severity: error
 message: "`$NAME` is an abbreviation: a module is named for its role in one full word."

@@ -1,4 +1,4 @@
-id: generic-bound-in-where
+id: no-inline-generic-bound
 language: rust
 severity: error
 message: "`$PARAM` is bounded inline on a generic type: state the bound in a `where` clause on the definition."

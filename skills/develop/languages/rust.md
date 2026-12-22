@@ -96,7 +96,7 @@ On top of `SKILL.md`. Formatting is rustfmt's; clippy runs with `-D warnings`.
 - One neither can express is an ast-grep rule, `severity: error`, its `message` and `note` saying
   what is wrong, which convention it breaks and the fix with the real names, and a test of what it
   catches and lets through. A rule for every project goes in the `seaszn/.llm` repo
-  (`linter/rust/<convention>.yml`, a Cargo manifest's in `linter/cargo/`, its test in
+  (`linter/rust/no-<thing>.yml`, a Cargo manifest's too, its test in
   `linter/tests/<id>-test.yml`), never in the installed copy under `${CLAUDE_PLUGIN_ROOT}`, which an
   update overwrites. A rule for one project goes in that project's own `sgconfig.yml` rule dirs.
 - A clippy suppression is an `#[expect(clippy::<lint>, reason = "…")]` on the narrowest item, never

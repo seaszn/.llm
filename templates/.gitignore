@@ -169,7 +169,7 @@ target
 *.tfvars
 
 # insta: pending inline-snapshot changes, written next to a failing test for review, and no snapshot
-# files: a snapshot is inline (the seaszn plugin's snapshot-inline rule)
+# files: a snapshot is inline (the seaszn plugin's no-file-snapshot rule)
 *.pending-snap
 *.snap
 *.snap.new

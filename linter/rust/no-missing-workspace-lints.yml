@@ -1,4 +1,4 @@
-id: workspace-lints
+id: no-missing-workspace-lints
 language: bash
 severity: error
 message: A crate takes the workspace's lints.

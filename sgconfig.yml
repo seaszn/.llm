@@ -4,7 +4,6 @@
 # its text.
 ruleDirs:
 - linter/rust
-- linter/cargo
 testConfigs:
 - testDir: linter/tests
 languageGlobs:

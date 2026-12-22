@@ -1,4 +1,4 @@
-id: banned-name
+id: no-vague-name
 language: rust
 severity: error
 message: "`$NAME` is a name qbit bans as vague."

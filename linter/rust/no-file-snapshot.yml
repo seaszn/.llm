@@ -1,4 +1,4 @@
-id: snapshot-inline
+id: no-file-snapshot
 language: rust
 severity: error
 message: A snapshot is an `insta` inline snapshot, written as the macro's `@` literal.

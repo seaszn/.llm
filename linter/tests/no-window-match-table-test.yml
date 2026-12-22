@@ -1,4 +1,4 @@
-id: window-match-table
+id: no-window-match-table
 valid:
   - 'fn pick(len: usize) { match len { 1 => first(), _ => other::<8>() } }'
   - 'fn parity(len: usize) { match len % 2 { 1 => values[len / 2], _ => 0 } }'

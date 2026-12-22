@@ -1,4 +1,4 @@
-id: strum-serialize-variant
+id: no-variant-serialize
 language: rust
 severity: error
 message: A variant's text is set by the enum's `serialize_all`, never by its own `#[strum(serialize = …)]`.

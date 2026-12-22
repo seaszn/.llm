@@ -1,4 +1,4 @@
-id: abbreviated-module
+id: no-abbreviated-module
 valid:
   - 'mod utils;'
   - 'mod reporter;'

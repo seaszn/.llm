@@ -75,14 +75,33 @@ This skill comes from the `seaszn/.llm` repo: in Claude Code the `seaszn` plugin
 
 ## Naming
 
-- Names are precise and say what the thing is. If a name needs explaining, it's the wrong name.
+The style is **intention-revealing, module-qualified naming**. Five conventions make it up; name
+the one you mean when you ask for or explain a rename:
+
+- **Intention-revealing names** (Martin, *Clean Code*): a name says what the thing is or does for its
+  reader, never how it was produced or why it came to be (`fixed`, not `folded`; `exact`, not
+  `written`; `Reader` for what reads, not `Encoded`). If a name needs explaining, it's the wrong
+  name; one that is wrong for some of what it covers is a misnomer (`Prefix` over `na(x)`).
+- **Command–query naming** (Meyer's command–query separation, carried into names): a verb for a
+  command that changes something (`build`, `run`, `write`, `move_to`), a question for a test
+  (`isScript`, `is_declared`), a noun or a preposition for a query or a selection (`declaration`,
+  `of(file)`: the diagnostics of a file). A query is never a verb (`declares()`), a command never a
+  noun (`numbers()` that appends).
+- **Least astonishment**: where the language's standard library or the field already names a
+  concept, take that name and its trait (`contains`, `extend`, `div_rem`, `gcd`; operators and
+  conversions through their traits). The language's file lists its conventions.
+- **Ubiquitous language** (Evans, *Domain-Driven Design*): one term for one concept, the same in
+  code, docs and the domain (`digits` and `scale` as in SQL's `DECIMAL(p, s)`; one `Grid`, not a
+  table, a slab and a grid in one file). Twins are named alike (`DECODERS` beside `EMITTERS`).
+- **Module-qualified names, no stutter**: a name takes its context from where it lives and never
+  repeats it: `source.Field`, not `SourceField`; `binary::Operator` beside `unary::Operator`.
+  Callers keep the context in the path.
+
+Then, whatever the convention:
+
 - Files and folders: one lower-case word for the thing they hold.
-- Names take their context from where they live and never repeat it: `source.Field`, not
-  `SourceField`. Callers keep the context in the path.
 - Types: the domain noun, singular for one thing (`Project`, `Analysis`) and plural for a collection
   (`Diagnostics`).
-- Methods: a verb for an action (`build`, `check`, `run`, `patch`, `write`), a question for a test
-  (`isScript`, `is_declared`), a preposition for a selection (`of(file)`: the diagnostics of a file).
 - Variables: full words naming what they hold, often the past participle of what produced them
   (`typechecked`, `named`, `found`, `started`). A loop or callback parameter is the singular of its
   collection (`diagnostic` in `diagnostics`). Abbreviations only where the platform itself uses them

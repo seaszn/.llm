@@ -67,7 +67,17 @@ On top of `SKILL.md`. Formatting is rustfmt's; clippy runs with `-D warnings`.
   `SourceField` or `LinePlotOpts`. Only names that leave Rust (into TypeScript, JSON) spell their
   context out.
 - Functions read as English: `is_declared`, `contains`, `recursion_cycle`; not `declares()` or
-  `bindings_in()`.
+  `bindings_in()`. Repeating the module's name in an item's is what clippy's
+  `module_name_repetitions` calls stutter.
+- Least astonishment in Rust is the Rust API Guidelines' naming and std's own names:
+  - conversions (C-CONV): `as_` a cheap view, `to_` one that computes or copies (`to_f64`), `into_`
+    one that consumes (`into_owned`); between two types `From` / `TryFrom`, never an `into_x()`;
+  - an accessor is the field's name, no `get_` (C-GETTER); a count is `len` or `<thing>_len`
+    (`state_len`); a raw pointer out of `&mut self` is `<thing>_mut_ptr`, as `as_mut_ptr`;
+  - a test is `is_` / `has_`; a method that returns the value with one part replaced is
+    `with_<part>` (`with_time`, `with_count`);
+  - an operator is its `std::ops` trait (`impl BitOr for Axes`, not `union`), and what std already
+    does keeps std's verb (`contains`, `extend`, `checked_*`, `div_rem`).
 - Alias an overly long foreign name at the import: `ImportDeclarationSpecifier as Specifier`.
 
 ## Layout

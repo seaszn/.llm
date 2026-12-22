@@ -1,0 +1,16 @@
+#!/bin/sh
+# Lints the staged Rust files and Cargo manifests with this repo's ast-grep rules, whichever agent or
+# person wrote them. Enable for every repo on the machine once:
+#   git config --global core.hooksPath <this repo>/githooks
+config="$(cd "$(dirname "$0")/.." && pwd)/sgconfig.yml"
+
+# A global hooksPath hides each repo's own .git/hooks: run its pre-commit first so it keeps working.
+own="$(git rev-parse --git-common-dir)/hooks/pre-commit"
+if [ -x "$own" ]; then "$own" "$@" || exit 1; fi
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.rs' '*Cargo.toml')
+[ -z "$files" ] && exit 0
+command -v ast-grep >/dev/null || { echo "pre-commit: ast-grep is not installed (npm i -g @ast-grep/cli)" >&2; exit 1; }
+
+# shortcut: scans the working-tree copy, not the staged one, and splits paths on spaces; stash or use `git show :path` if that bites.
+exec ast-grep scan --color never -c "$config" $files

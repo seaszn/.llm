@@ -3,12 +3,31 @@
 The base setup for every project, shipped as a Claude Code plugin (`seaszn`) from its own
 marketplace:
 
-- `skills/develop`: the coding style, with a file per language and framework.
+- `skills/dev`: the coding style, with a file per language and framework.
 - `linter/`: ast-grep rules for the conventions clippy can't check, each with a test in
   `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust file and `Cargo.toml` Claude edits
   and hands the findings back to it.
-- `templates/`: files to copy into a new project (`.gitignore`, `.gitattributes`, `AGENTS.md`,
-  `.githooks/pre-commit`).
+- `AGENTS.md`: the instructions every agent reads, pointing at the skill and the lint.
+- `githooks/pre-commit`: the same lint on every commit, whichever agent or person wrote it.
+
+## What it covers
+
+| Area        | What it is                                                           | Where                            |
+| ----------- | -------------------------------------------------------------------- | -------------------------------- |
+| Engineering | How code is written: structure, types, naming, errors, tests, layout | `skills/dev/`                    |
+| Linting     | The conventions checked by a tool, after each edit and on commit     | `linter/`, `hooks/`, `githooks/` |
+| Agents      | Instructions every agent reads                                       | `AGENTS.md`                      |
+
+| Language / framework     | Engineering | Linting                                           |
+| ------------------------ | ----------- | ------------------------------------------------- |
+| Any language             | yes         | no                                                |
+| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 13 ast-grep rules in `linter/rust/` |
+| TypeScript, JavaScript   | yes         | described only (Biome); no config shipped here    |
+| React                    | yes         | no                                                |
+| React Router (framework) | yes         | no                                                |
+| React Native             | yes         | no                                                |
+
+`agents/` and `commands/` exist but are empty: no subagents or slash commands yet.
 
 Rule ids name what they forbid: `no-<thing>`, in `linter/<language>/<id>.yml`, tested in
 `linter/tests/<id>-test.yml`.
@@ -17,16 +36,18 @@ Rule ids name what they forbid: `no-<thing>`, in `linter/<language>/<id>.yml`, t
 
 ### Any agent
 
-Clone this repo and point `SEASZN_LLM` at the clone. In each project, copy in `templates/AGENTS.md`
-(the instructions file Codex, Cursor, Copilot, Gemini CLI and others read; a `CLAUDE.md` can be
-just `@AGENTS.md`) and `templates/.githooks/`, then run `git config core.hooksPath .githooks` once
-per clone: every commit's Rust files and `Cargo.toml`s are linted, whoever wrote them.
+Once per machine: clone this repo, point `SEASZN_LLM` at the clone, and
+
+- point each agent's global instructions at `AGENTS.md`: `~/.claude/CLAUDE.md` holds
+  `@<clone>/AGENTS.md`; `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` are symlinks to it;
+- `git config --global core.hooksPath <clone>/githooks`: every commit's Rust files and
+  `Cargo.toml`s are linted, in every repo. The hook runs a repo's own `.git/hooks/pre-commit` first.
 
 ### Claude Code
 
 Once per machine:
 
-```
+```bash
 /plugin marketplace add seaszn/.llm
 /plugin install seaszn@seaszn
 ```

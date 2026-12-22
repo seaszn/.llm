@@ -1,5 +1,5 @@
 ---
-name: develop
+name: dev
 model: claude-sonnet-5-5
 description: The owner's coding style and conventions, independent of any project: folder and file structure, how types, members, constants and functions are declared, naming and whitespace, and that conventions live in the linter, not in comments: code has almost no comments (a short why the code can't show, generated API docs), and a convention the linter misses gets a lint rule in the same change. Each language (`languages/rust.md`, `languages/typescript.md`) and framework (`frameworks/react.md`, `frameworks/react-router.md`, `frameworks/react-native.md`) has a file of its own on top of this one. Use whenever writing, restructuring or reviewing code, in any repository; a project's own rules come on top of it.
 ---

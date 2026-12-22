@@ -1,0 +1,9 @@
+{
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc --noEmit -p ."
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12"
+    }
+}

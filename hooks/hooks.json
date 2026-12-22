@@ -1,0 +1,17 @@
+{
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|MultiEdit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node -e \"import(require('url').pathToFileURL(require('path').join(process.env.CLAUDE_PLUGIN_ROOT, 'hooks', 'linter.ts')).href)\"",
+                        "timeout": 30,
+                        "statusMessage": "Linting with ast-grep..."
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -25,6 +25,9 @@ uses:
 
 A framework's file builds on its language's: React's rules come on top of TypeScript's.
 
+This skill comes from the `seaszn` plugin, installed at `${CLAUDE_PLUGIN_ROOT}`: where the files
+above say `${CLAUDE_PLUGIN_ROOT}`, they mean that folder.
+
 ## Principles
 
 - **A module is small and has one entry point.** Its index exports its main type and nothing else;

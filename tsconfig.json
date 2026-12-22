@@ -1,0 +1,22 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        "target": "ES2024",
+        "lib": [
+            "ES2022",
+            "ES2024"
+        ],
+        "module": "es2022",
+        "moduleResolution": "bundler",
+        "types": ["node"],
+        "noEmit": true
+    },
+    "exclude": [
+        "**/node_modules",
+        "**/target",
+        "**/dist"
+    ],
+    "include": [
+        "hooks/*"
+    ]
+}

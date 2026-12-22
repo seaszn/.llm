@@ -87,15 +87,19 @@ On top of `SKILL.md`. Formatting is rustfmt's; clippy runs with `-D warnings`.
 
 ## Linters: clippy and ast-grep
 
-- rustfmt and `cargo clippy --workspace --all-targets -- -D warnings` clean; `pnpm lint` runs the
-  ast-grep rules too.
+- rustfmt and `cargo clippy --workspace --all-targets -- -D warnings` clean, and the ast-grep
+  rules: the plugin's hook runs them on each file Claude edits; for the whole project run
+  `ast-grep scan -c "${CLAUDE_PLUGIN_ROOT}/sgconfig.yml"` from its root.
 - A convention clippy can check is set under `[workspace.lints]` in the root `Cargo.toml`, as
   `"deny"`; one it can't is a `clippy.toml` setting (`disallowed-names`, `disallowed-methods`,
   `disallowed-types`) with a `reason` that says the fix.
-- One neither can express is an ast-grep rule: `lint/rust/<convention>.yml` (a Cargo manifest's is
-  in `lint/cargo/`), `severity: error`, its `message` and `note` saying what is wrong, which
-  convention it breaks and the fix with the real names, and a test of what it catches and lets
-  through in `lint/tests/<id>-test.yml`. `ast-grep scan` runs them all.
+- One neither can express is an ast-grep rule, `severity: error`, its `message` and `note` saying
+  what is wrong, which convention it breaks and the fix with the real names, and a test of what it
+  catches and lets through. A rule for every project goes in the `seaszn/.llm` repo
+  (`linter/rust/<convention>.yml`, a Cargo manifest's in `linter/cargo/`, its test in
+  `linter/tests/<id>-test.yml`), never in the installed copy under `${CLAUDE_PLUGIN_ROOT}`, which an
+  update overwrites. A rule for one project goes in that project's own `sgconfig.yml` rule dirs.
 - A clippy suppression is an `#[expect(clippy::<lint>, reason = "…")]` on the narrowest item, never
   a bare `#[allow]` (a rustdoc lint can't be expected: `#![allow(…, reason = "…")]`). An ast-grep
-  rule's real exception is an `ignores` entry in its file, with the reason.
+  exception in one project is a `// ast-grep-ignore: <id>` on the line above, with the reason; one
+  true in every project is an `ignores` entry in the rule's file.

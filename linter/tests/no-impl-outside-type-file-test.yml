@@ -1,0 +1,14 @@
+id: no-impl-outside-type-file
+valid:
+  - 'pub struct Checker { depth: usize } impl Checker { fn depth(&self) -> usize { self.depth } }'
+  - "pub struct Mine<'a>(&'a str); impl Display for Mine<'_> {}"
+  - 'pub trait Flag { fn number(self) -> f64; } impl Flag for bool { fn number(self) -> f64 { 1.0 } }'
+  - 'pub struct Book; impl From<Book> for Report { fn from(book: Book) -> Self { todo!() } }'
+  - 'pub trait Recurrence {} impl<K> Emit for Series<K> where K: Recurrence {}'
+  - 'define_index_type! { pub struct NodeId; } impl Display for NodeId {}'
+  - 'mod inner { pub enum Deep {} } impl Deep {}'
+invalid:
+  - 'use super::walk::Checker; impl Checker { fn array_call(&mut self) {} }'
+  - 'pub struct Subject; impl Program { fn fold(&mut self) {} }'
+  - 'impl Display for NodeId {}'
+  - 'impl Encode for Field {}'

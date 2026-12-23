@@ -1,0 +1,38 @@
+id: no-impl-outside-type-file
+language: rust
+severity: error
+message: An `impl` is in the file that defines its type, or the trait it implements.
+note: |
+  A type is one closed unit: its definition and every `impl` of it, its own methods and its trait
+  impls, in one file, so its fields stay private and there is one place to read it whole. A stage
+  spread over several files is several types, each with its `impl` in its own file, not one type
+  whose methods are scattered over the folder (`impl Checker` in `array.rs` for the `Checker` of
+  `walk.rs`). A trait implemented for another crate's type is in the trait's file, and a
+  conversion in the file of the type it converts from (`impl From<Book> for Report` beside `Book`).
+utils:
+  defined-here:
+    pattern: $DEF
+    inside:
+      stopBy: end
+      kind: source_file
+      has:
+        stopBy: end
+        any:
+          - { kind: struct_item, has: { field: name, pattern: $DEF } }
+          - { kind: enum_item, has: { field: name, pattern: $DEF } }
+          - { kind: union_item, has: { field: name, pattern: $DEF } }
+          - { kind: type_item, has: { field: name, pattern: $DEF } }
+          - { kind: trait_item, has: { field: name, pattern: $DEF } }
+          # A type a macro defines: `define_index_type! { pub struct NodeId; }`.
+          - kind: token_tree
+            has: { pattern: $DEF, follows: { regex: '^(struct|enum)$' } }
+rule:
+  kind: impl_item
+  not:
+    any:
+      - has: { field: type, matches: defined-here }
+      - has: { field: trait, matches: defined-here }
+      - has: { field: type, has: { stopBy: end, matches: defined-here } }
+      - has: { field: trait, has: { stopBy: end, matches: defined-here } }
+      - has: { field: type_parameters, has: { stopBy: end, matches: defined-here } }
+      - has: { kind: where_clause, has: { stopBy: end, matches: defined-here } }

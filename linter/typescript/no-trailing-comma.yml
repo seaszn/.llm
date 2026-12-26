@@ -1,0 +1,34 @@
+id: no-trailing-comma
+language: tsx
+severity: error
+message: "A list ends in a comma: drop the comma after its last item."
+note: |
+  The last item of an object, array, argument, parameter, import or type list has no comma after
+  it, on one line or many: `{\n    status: 400\n}`. A single type parameter of an arrow function
+  keeps it (`<TData,>`), which TSX needs to tell it from a tag. `ast-grep scan --update-all` fixes it.
+rule:
+  pattern: $LIST
+  regex: ',\s*[\]\)\}>]$'
+  any:
+    - kind: object
+    - kind: array
+    - kind: arguments
+    - kind: formal_parameters
+    - kind: object_pattern
+    - kind: array_pattern
+    - kind: object_type
+    - kind: named_imports
+    - kind: export_clause
+    - kind: enum_body
+    - kind: tuple_type
+    - kind: type_arguments
+    - kind: type_parameters
+  not:
+    regex: '^<\s*\w+\s*,\s*>$'
+transform:
+  FIXED:
+    replace:
+      source: $LIST
+      replace: ',(\s*[\]\)\}>])$'
+      by: '$1'
+fix: $FIXED

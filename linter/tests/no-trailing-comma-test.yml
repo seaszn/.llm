@@ -1,0 +1,28 @@
+id: no-trailing-comma
+valid:
+  - |
+    throw new Response(message, {
+        status: 400
+    });
+  - |
+    const nameOf = <TData,>(column: Column<TData>) => column.id;
+  - |
+    const kept = chosen.with([
+        ...ids, ...(traded ? [EQUITY] : [])
+    ]);
+invalid:
+  - |
+    const options = {
+        status: 400,
+    };
+  - |
+    const ids = [1, 2,];
+  - |
+    run(
+        first,
+        second,
+    );
+  - |
+    import { analyze, type Diagnostic, } from "@qbit/compiler";
+  - |
+    function build(out: string, release: boolean,) {}

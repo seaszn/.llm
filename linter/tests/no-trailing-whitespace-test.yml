@@ -1,0 +1,6 @@
+id: no-trailing-whitespace
+valid:
+  - "const run = 1;\n\nconst ran = 2;\n"
+invalid:
+  - "const run = 1;   \nconst ran = 2;\n"
+  - "function go() {\n    run();\n    \n    ran();\n}\n"

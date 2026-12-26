@@ -22,7 +22,7 @@ marketplace:
 | ------------------------ | ----------- | ----------------------------------------------------------- |
 | Any language             | yes         | no                                                          |
 | Rust (and `Cargo.toml`)  | yes         | yes: clippy + 18 ast-grep rules in `linter/rust/`           |
-| TypeScript, JavaScript   | yes         | described only (Biome); no config shipped here              |
+| TypeScript, JavaScript   | yes         | yes: 3 ast-grep layout rules in `linter/typescript/`        |
 | React                    | yes         | yes: 3 ast-grep rules on hooks in `linter/typescript/`      |
 | React Router (framework) | yes         | no                                                          |
 | React Native             | yes         | no                                                          |

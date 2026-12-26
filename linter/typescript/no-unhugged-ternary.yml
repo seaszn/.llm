@@ -1,0 +1,20 @@
+id: no-unhugged-ternary
+language: tsx
+severity: error
+message: "A ternary whose first branch is a block and whose second is a value breaks before `?`: open the block on the condition's line, `traded ? [` … `] : []`."
+note: |
+  Where the second branch is a value, not code (`null`, `undefined`, `[]`, `{}`, `() => {}`, a
+  literal or a name), the first opens on the condition's line and the second follows its closing
+  bracket: `traded ? [` … `] : [])`. Otherwise both stay broken before `?` and `:`. `ast-grep scan --update-all` fixes it.
+rule:
+  kind: ternary_expression
+  pattern: '$COND ? $CONS : $ALT'
+  regex: '^[^\n]*\n\s*\?\s'
+  all:
+    - has:
+        field: consequence
+        regex: '\n'
+    - has:
+        field: alternative
+        regex: '^(null|undefined|true|false|\[\]|\{\}|\(\)\s*=>\s*\{\}|-?[\d.]+|"[^"\n]*"|''[^''\n]*''|[\w$]+)$'
+fix: '$COND ? $CONS : $ALT'

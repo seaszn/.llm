@@ -8,6 +8,10 @@ valid:
     useEffect(() => {
         read();
     }, [read]);
+  - |
+    const [run, updateRun] = useState(
+        () => read()
+    );
 invalid:
   - |
     const series = useMemo<GroupedSeries[]>(
@@ -19,4 +23,9 @@ invalid:
         () =>
             merge({}, DEFAULTS, { layout }),
         [layout],
+    );
+  - |
+    const pointed = useCallback(
+        (from: number) => columns.subarray(from),
+        [columns]
     );

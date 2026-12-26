@@ -1,14 +1,23 @@
 id: no-unhugged-hook-factory
 language: tsx
 severity: error
-message: "The factory of `useMemo` or `useEffect` starts on its own line: give it a block body, `() => { … }`."
+message: "The factory of `$HOOK` starts on its own line: give it a block body, `() => { … }`, on the hook's line."
 note: |
   A hook's factory starts on the hook's line and its dependencies close it: `useMemo(() => {` …
-  `}, [deps]);`. The formatter keeps that shape only for a block body, so an expression body
-  (`() => [ … ]`) is written as `() => { return [ … ]; }`.
+  `}, [deps]);`, which needs the closing brace of a block body, so an expression body
+  (`() => [ … ]`) is written as `() => { return [ … ]; }`. Any hook with dependencies: `useCallback` too.
 rule:
   kind: call_expression
-  has:
-    field: function
-    regex: '^(useMemo|useEffect|useLayoutEffect)$'
   regex: '^\w+(<[^\n]*>)?\(\s*\n'
+  all:
+    - has:
+        field: function
+        pattern: $HOOK
+        regex: '^use[A-Z]\w*$'
+    - has:
+        field: arguments
+        has:
+          nthChild:
+            position: 1
+            reverse: true
+          kind: array

@@ -1,0 +1,18 @@
+id: no-trailing-whitespace
+language: tsx
+severity: error
+message: "A line of this file ends in spaces or tabs: drop them."
+note: |
+  No formatter strips them from TypeScript, and a fix that indents a moved block leaves them on its
+  blank lines. `ast-grep scan --update-all` fixes it.
+rule:
+  kind: program
+  pattern: $FILE
+  regex: '[ \t]+(\r?\n|$)'
+transform:
+  TRIMMED:
+    replace:
+      source: $FILE
+      replace: '[ \t]+(\r?\n|$)'
+      by: '$1'
+fix: $TRIMMED

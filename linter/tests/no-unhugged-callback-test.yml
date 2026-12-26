@@ -1,0 +1,42 @@
+id: no-unhugged-callback
+valid:
+  - |
+    const pointed = useCallback((from: number, to: number) => {
+        return run(from, to);
+    }, [run]);
+  - |
+    const fields = entries.reduce<Record<string, Field>>((fields, [name, input]) => {
+        fields[name] = input;
+
+        return fields;
+    }, {});
+  - |
+    const kept = list.filter(
+        (item) => item.visible
+    );
+  - |
+    this._last = this._last.then(task).then(
+        () => {},
+        (error) => Logger.error(error)
+    );
+invalid:
+  - |
+    const pointed = useCallback(
+        (from: number, to: number) => {
+            return run(from, to);
+        },
+        [run]
+    );
+  - |
+    const fields = entries.reduce<Record<string, Field>>(
+        (fields, [name, input]) => {
+            return fields;
+        },
+        {}
+    );
+  - |
+    run(
+        function () {
+            go();
+        }
+    );

@@ -1,7 +1,9 @@
 # TypeScript
 
-On top of `SKILL.md`. Formatting is Biome's: 4-space indentation, TS and JSON alike (`package.json`
-and `tsconfig` too), double quotes, 120 columns; YAML 2 spaces.
+On top of `SKILL.md`. Biome formats JSON and CSS but not TypeScript, whose shape Biome's formatter
+can't keep: it is written by hand as **Layout** says, and ast-grep rules check it. 4-space
+indentation, TS and JSON alike (`package.json` and `tsconfig` too), double quotes, 120 columns;
+YAML 2 spaces.
 
 ## Folder structure
 
@@ -62,6 +64,16 @@ and `tsconfig` too), double quotes, 120 columns; YAML 2 spaces.
 
 ## Layout
 
+- A callback that opens a call's arguments starts on the call's line, and the arguments after it
+  close it on its last line: `useCallback((from, to) => {` … `}, [pointed]);`,
+  `reduce<Record<string, Field>>((fields, [name]) => {` … `}, {});`.
+- No trailing commas: the last item of an object, array, argument, parameter, import or type list
+  has none, on one line or many. A single type parameter of an arrow function in TSX keeps it
+  (`<TData,>`), to tell it from a tag.
+- A ternary whose first branch is a block and whose second a value, not code (`null`, `undefined`,
+  `[]`, `{}`, `() => {}`, a literal or a name), opens the block on the condition's line:
+  `traded ? [` … `] : []`. Where the second is code too, both break before `?` and `:`.
+- No line ends in spaces or tabs, blank lines included.
 - An options object passed to a call is broken onto its own lines, one property per line.
 - A predicate that doesn't fit one line is wrapped in parentheses on lines of its own:
   `.filter((diagnostic) => (\n    diagnostic.severity === "error"\n))`.
@@ -74,4 +86,7 @@ and `tsconfig` too), double quotes, 120 columns; YAML 2 spaces.
 - Otherwise, write a GritQL plugin: one `.grit` file per convention, listed under `plugins` in
   `biome.json`.
 - A rule is set to `"error"`. A suppression is a `// biome-ignore lint/<group>/<rule>: <reason>`.
-- `biome check --write` applies the safe fixes; run it on what changed before calling it done.
+- `biome check --write` applies the safe fixes, and `ast-grep scan --update-all` the fixes of the
+  layout rules (`no-unhugged-callback`, `no-unhugged-ternary`, `no-trailing-comma`,
+  `no-trailing-whitespace`), again until it changes
+  nothing; run both on what changed before calling it done.

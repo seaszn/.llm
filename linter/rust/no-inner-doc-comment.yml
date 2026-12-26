@@ -4,7 +4,9 @@ severity: error
 message: "An inner doc comment (`//!`) documents a module from inside it: delete it."
 note: |
   Crates and modules carry no `//!` docs: a module is named for what it holds, and its items
-  document themselves with `///`. Delete the whole `//!` block, blank `//!` lines included.
+  document themselves with `///`. Delete the whole `//!` block, blank `//!` lines included:
+  `ast-grep scan --update-all` does, and `cargo fmt` the blank line it leaves.
 rule:
   kind: line_comment
   regex: '^//!'
+fix: ''

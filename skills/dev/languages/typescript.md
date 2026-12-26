@@ -88,5 +88,5 @@ YAML 2 spaces.
 - A rule is set to `"error"`. A suppression is a `// biome-ignore lint/<group>/<rule>: <reason>`.
 - `biome check --write` applies the safe fixes, and `ast-grep scan --update-all` the fixes of the
   layout rules (`no-unhugged-callback`, `no-unhugged-ternary`, `no-trailing-comma`,
-  `no-trailing-whitespace`), again until it changes
-  nothing; run both on what changed before calling it done.
+  `no-trailing-whitespace`), again until it changes nothing; run both on what changed before calling
+  it done.

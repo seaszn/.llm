@@ -1,9 +1,0 @@
-{
-    "name": "seaszn",
-    "description": "Seaszn's base setup for every project: the coding-style skill and the ast-grep rules that check it after each edit.",
-    "author": {
-        "name": "Seaszn",
-        "url": "https://github.com/seaszn"
-    },
-    "repository": "https://github.com/seaszn/.llm"
-}

@@ -18,14 +18,14 @@ marketplace:
 | Linting     | The conventions checked by a tool, after each edit and on commit     | `linter/`, `hooks/`, `githooks/` |
 | Agents      | Instructions every agent reads                                       | `AGENTS.md`                      |
 
-| Language / framework     | Engineering | Linting                                           |
-| ------------------------ | ----------- | ------------------------------------------------- |
-| Any language             | yes         | no                                                |
-| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 13 ast-grep rules in `linter/rust/` |
-| TypeScript, JavaScript   | yes         | described only (Biome); no config shipped here    |
-| React                    | yes         | no                                                |
-| React Router (framework) | yes         | no                                                |
-| React Native             | yes         | no                                                |
+| Language / framework     | Engineering | Linting                                                     |
+| ------------------------ | ----------- | ----------------------------------------------------------- |
+| Any language             | yes         | no                                                          |
+| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 18 ast-grep rules in `linter/rust/`           |
+| TypeScript, JavaScript   | yes         | described only (Biome); no config shipped here              |
+| React                    | yes         | yes: 3 ast-grep rules on hooks in `linter/typescript/`      |
+| React Router (framework) | yes         | no                                                          |
+| React Native             | yes         | no                                                          |
 
 `agents/` and `commands/` exist but are empty: no subagents or slash commands yet.
 

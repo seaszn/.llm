@@ -1,0 +1,22 @@
+id: no-unhugged-hook-factory
+valid:
+  - |
+    const series = useMemo<GroupedSeries[]>(() => {
+        return [...plots];
+    }, [plots]);
+  - |
+    useEffect(() => {
+        read();
+    }, [read]);
+invalid:
+  - |
+    const series = useMemo<GroupedSeries[]>(
+        () => [...plots],
+        [plots],
+    );
+  - |
+    const options = useMemo(
+        () =>
+            merge({}, DEFAULTS, { layout }),
+        [layout],
+    );

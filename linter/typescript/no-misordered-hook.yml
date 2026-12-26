@@ -1,0 +1,87 @@
+id: no-misordered-hook
+language: tsx
+severity: error
+message: "A component or hook declares its refs, its state, its memos, its functions and then its effects: this comes after a later kind."
+note: |
+  In a component or hook body: `useRef` and `useContext`, then `useState` and `useReducer`, then
+  `useMemo`, then its functions (`const hide = (…) => …`), then `useEffect` and `useLayoutEffect`.
+  Values derived from state and other hooks go where what they read is declared. Move this
+  declaration above the first declaration of a later kind.
+utils:
+  ref:
+    kind: lexical_declaration
+    has:
+      kind: variable_declarator
+      has:
+        field: value
+        kind: call_expression
+        has:
+          field: function
+          regex: '^(useRef|useContext|use)$'
+  state:
+    kind: lexical_declaration
+    has:
+      kind: variable_declarator
+      has:
+        field: value
+        kind: call_expression
+        has:
+          field: function
+          regex: '^(useState|useReducer)$'
+  memo:
+    kind: lexical_declaration
+    has:
+      kind: variable_declarator
+      has:
+        field: value
+        kind: call_expression
+        has:
+          field: function
+          regex: '^useMemo$'
+  function:
+    any:
+      - kind: function_declaration
+      - kind: lexical_declaration
+        has:
+          kind: variable_declarator
+          has:
+            field: value
+            any:
+              - kind: arrow_function
+              - kind: function_expression
+  effect:
+    kind: expression_statement
+    has:
+      kind: call_expression
+      has:
+        field: function
+        regex: '^(useEffect|useLayoutEffect)$'
+rule:
+  inside:
+    kind: statement_block
+  any:
+    - matches: ref
+      follows:
+        stopBy: end
+        any:
+          - matches: state
+          - matches: memo
+          - matches: function
+          - matches: effect
+    - matches: state
+      follows:
+        stopBy: end
+        any:
+          - matches: memo
+          - matches: function
+          - matches: effect
+    - matches: memo
+      follows:
+        stopBy: end
+        any:
+          - matches: function
+          - matches: effect
+    - matches: function
+      follows:
+        stopBy: end
+        matches: effect

@@ -1,0 +1,38 @@
+id: no-misordered-hook
+valid:
+  - |
+    function Scale() {
+        const node = useRef(null);
+        const [fit, updateFit] = useState(false);
+        const isAuto = fit.auto;
+        const { chart } = useChart({ type: "time" });
+        const panes = useMemo(() => {
+            return chosen.with(ids);
+        }, [chosen, ids]);
+        const toggle = () => updateFit(!fit);
+        useEffect(() => {
+            const bounded = () => resize();
+            bounded();
+        }, [chart]);
+        useWindow({ chart, draw });
+    }
+invalid:
+  - |
+    function Switch() {
+        const [checked, setChecked] = useState(false);
+        const thumb = useRef(null);
+    }
+  - |
+    function Scale() {
+        useEffect(() => {
+            read();
+        }, [chart]);
+        const toggle = () => read();
+    }
+  - |
+    function Project() {
+        const hide = (ids) => updateInvisible(ids);
+        const series = useMemo(() => {
+            return plots.map(Plots.series);
+        }, [plots]);
+    }

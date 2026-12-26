@@ -1,11 +1,14 @@
-# The conventions clippy can't check, one rule per file, each with a test of what it catches and
-# what it lets through (`ast-grep test`). Cargo manifests are TOML, which ast-grep has no grammar
-# for: they are read as bash, whose tree spans a whole file however it parses, and the rules match
-# its text.
+# The conventions clippy and Biome can't check, one rule per file, each with a test of what it
+# catches and what it lets through (`ast-grep test`). Cargo manifests are TOML, which ast-grep has
+# no grammar for: they are read as bash, whose tree spans a whole file however it parses, and the
+# rules match its text. TypeScript is read as TSX, a superset.
 ruleDirs:
 - linter/rust
+- linter/typescript
 testConfigs:
 - testDir: linter/tests
 languageGlobs:
+  tsx:
+  - '**/*.ts'
   bash:
   - '**/Cargo.toml'

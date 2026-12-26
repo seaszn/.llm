@@ -1,0 +1,48 @@
+id: no-needless-use-callback
+language: tsx
+severity: error
+message: "`$NAME` is a `useCallback` whose identity nothing depends on: declare it as a plain `const` arrow function."
+note: |
+  `useCallback` holds a function and its dependencies across renders, which only pays where its
+  identity matters: listed in a dependency array, handed to a hook or a ref, or returned from a
+  hook. A function that is only called, or given to a JSX event handler (`onClick`), is a plain
+  `const` arrow function.
+rule:
+  all:
+    - kind: lexical_declaration
+      inside:
+        kind: statement_block
+    - has:
+        kind: variable_declarator
+        all:
+          - has:
+              field: name
+              kind: identifier
+              pattern: $NAME
+          - has:
+              field: value
+              kind: call_expression
+              has:
+                field: function
+                regex: '^useCallback$'
+    - not:
+        precedes:
+          stopBy: end
+          has:
+            stopBy: end
+            any:
+              - kind: identifier
+              - kind: shorthand_property_identifier
+            pattern: $NAME
+            not:
+              any:
+                - inside:
+                    kind: call_expression
+                    field: function
+                - inside:
+                    kind: jsx_expression
+                    inside:
+                      kind: jsx_attribute
+                      has:
+                        kind: property_identifier
+                        regex: '^on[A-Z]'

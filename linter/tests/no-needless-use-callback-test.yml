@@ -1,0 +1,32 @@
+id: no-needless-use-callback
+valid:
+  - |
+    function Scale() {
+        const read = useCallback(() => update(), [chart]);
+        useEffect(() => {
+            read();
+        }, [chart, read]);
+    }
+  - |
+    const useGroup = () => {
+        const setData = useCallback((id) => handles.get(id), []);
+        return { setData };
+    };
+  - |
+    function Chart() {
+        const draw = useCallback((from, to) => paint(from, to), [run]);
+        useWindow({ chart, draw });
+    }
+invalid:
+  - |
+    function Scale() {
+        const toggle = useCallback(() => update(), [chart]);
+        return <Button onClick={toggle} />;
+    }
+  - |
+    function Scale() {
+        const read = useCallback(() => update(), [chart]);
+        const toggle = () => {
+            read();
+        };
+    }

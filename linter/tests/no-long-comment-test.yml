@@ -1,0 +1,28 @@
+id: no-long-comment
+valid:
+  - |
+    /// One line.
+    /// Two lines.
+    /// Three lines.
+    pub struct Bars;
+  - |
+    fn f() {
+        // A why the code
+        // cannot show.
+        let x = 1;
+    }
+invalid:
+  - |
+    /// One line.
+    /// Two lines.
+    ///
+    /// Four lines.
+    pub struct Bars;
+  - |
+    fn f() {
+        // One.
+        // Two.
+        // Three.
+        // Four.
+        let x = 1;
+    }

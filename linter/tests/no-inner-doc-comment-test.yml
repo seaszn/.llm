@@ -1,0 +1,11 @@
+id: no-inner-doc-comment
+valid:
+  - |
+    /// The bars of one source.
+    pub struct Bars;
+  - '// A why the code cannot show.'
+invalid:
+  - |
+    //! The ledger's fills.
+    use std::num::NonZeroU64;
+  - '//!'

@@ -1,0 +1,146 @@
+id: no-wide-comment
+language: rust
+severity: error
+message: "A comment line past 100 columns: wrap it, or say it shorter."
+note: |
+  Comments wrap at 100 columns, indentation included, while code may run to `max_width`. Wrap the
+  comment, and if that takes it past three lines, cut words instead (see `no-long-comment`).
+utils:
+  indenting:
+    any:
+      - kind: declaration_list
+      - kind: block
+      - kind: field_declaration_list
+      - kind: enum_variant_list
+      - kind: match_block
+      - kind: field_initializer_list
+      - kind: token_tree
+rule:
+  kind: line_comment
+  any:
+    - all:
+        - regex: '^.{101,}'
+    - all:
+        - regex: '^.{97,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+    - all:
+        - regex: '^.{93,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+    - all:
+        - regex: '^.{89,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+    - all:
+        - regex: '^.{85,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+                inside:
+                  matches: indenting
+                  stopBy: end
+    - all:
+        - regex: '^.{81,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+                inside:
+                  matches: indenting
+                  stopBy: end
+                  inside:
+                    matches: indenting
+                    stopBy: end
+    - all:
+        - regex: '^.{77,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+                inside:
+                  matches: indenting
+                  stopBy: end
+                  inside:
+                    matches: indenting
+                    stopBy: end
+                    inside:
+                      matches: indenting
+                      stopBy: end
+    - all:
+        - regex: '^.{73,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+                inside:
+                  matches: indenting
+                  stopBy: end
+                  inside:
+                    matches: indenting
+                    stopBy: end
+                    inside:
+                      matches: indenting
+                      stopBy: end
+                      inside:
+                        matches: indenting
+                        stopBy: end
+    - all:
+        - regex: '^.{69,}'
+        - inside:
+            matches: indenting
+            stopBy: end
+            inside:
+              matches: indenting
+              stopBy: end
+              inside:
+                matches: indenting
+                stopBy: end
+                inside:
+                  matches: indenting
+                  stopBy: end
+                  inside:
+                    matches: indenting
+                    stopBy: end
+                    inside:
+                      matches: indenting
+                      stopBy: end
+                      inside:
+                        matches: indenting
+                        stopBy: end
+                        inside:
+                          matches: indenting
+                          stopBy: end

@@ -1,0 +1,15 @@
+id: no-long-comment
+language: rust
+severity: error
+message: "A comment of more than three lines: say it in three at most."
+note: |
+  A comment, a `///` doc included, is at most three lines: one why the code can't show, or what an
+  item is for. Cut what the names, types and tests already say; never split it into blocks.
+rule:
+  kind: line_comment
+  follows:
+    kind: line_comment
+    follows:
+      kind: line_comment
+      follows:
+        kind: line_comment

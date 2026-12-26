@@ -1,0 +1,21 @@
+id: no-wide-comment
+valid:
+  - |
+    /// A doc comment of exactly one hundred columns, as wide as a comment may run, and no wider at all.
+    pub struct Bars;
+  - |
+    impl Bars {
+        /// Ninety-six columns of text after four spaces of indentation, a hundred columns in all.
+        fn f() {}
+    }
+invalid:
+  - |
+    /// A doc comment of one hundred and one columns, a column wider than a comment may run, so it fails.
+    pub struct Bars;
+  - |
+    impl Bars {
+        fn f() {
+            // Ninety-three columns of text after eight spaces, which makes one hundred and one columns wide.
+            let x = 1;
+        }
+    }

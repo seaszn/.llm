@@ -1,0 +1,10 @@
+id: no-inner-doc-comment
+language: rust
+severity: error
+message: "An inner doc comment (`//!`) documents a module from inside it: delete it."
+note: |
+  Crates and modules carry no `//!` docs: a module is named for what it holds, and its items
+  document themselves with `///`. Delete the whole `//!` block, blank `//!` lines included.
+rule:
+  kind: line_comment
+  regex: '^//!'

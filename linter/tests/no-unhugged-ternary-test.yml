@@ -1,0 +1,38 @@
+id: no-unhugged-ternary
+valid:
+  - |
+    const series = [
+        ...(traded ? [
+            { id: EQUITY, type: "line" }
+        ] : [])
+    ];
+  - |
+    const point = Number.isNaN(value)
+        ? { time: at(bar) }
+        : {
+            time: at(bar),
+            value
+        };
+  - |
+    const kept = traded ? [EQUITY] : [];
+  - |
+    const x = dragging
+        ? {
+            value
+        }
+        : Spring.step(current, target);
+invalid:
+  - |
+    const series = [
+        ...(traded
+            ? [
+                { id: EQUITY, type: "line" }
+            ]
+            : [])
+    ];
+  - |
+    const handle = ready
+        ? run({
+            id
+        })
+        : null;

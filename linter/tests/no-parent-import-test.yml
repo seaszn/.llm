@@ -1,0 +1,15 @@
+id: no-parent-import
+valid:
+  - |
+    import { Project } from "~/project";
+  - |
+    import { Writer } from "./writer";
+  - |
+    export { Field } from "./field";
+invalid:
+  - |
+    import { Project } from "../project";
+  - |
+    import type { Options } from '../../types';
+  - |
+    export { Field } from "../field";

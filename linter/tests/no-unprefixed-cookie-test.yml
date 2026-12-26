@@ -1,0 +1,13 @@
+id: no-unprefixed-cookie
+valid:
+  - |
+    export const themeCookie = createCookie("__app_theme", {
+        path: "/"
+    });
+invalid:
+  - |
+    export const themeCookie = createCookie("theme", {
+        path: "/"
+    });
+  - |
+    export const themeCookie = createCookie("_app_theme");

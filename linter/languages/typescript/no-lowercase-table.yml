@@ -1,0 +1,39 @@
+id: no-lowercase-table
+language: tsx
+severity: error
+message: "`$NAME` is a fixed table: name it in SCREAMING_CASE, as a module-level constant."
+note: |
+  A fixed table is declared once, at module level, as a `Map` of `[key, value]` tuples, one entry
+  per line, named in SCREAMING_CASE: `const DECODERS = new Map([` … `]);`. Rename it everywhere it
+  is used.
+rule:
+  kind: variable_declarator
+  has:
+    field: name
+    kind: identifier
+    pattern: $NAME
+    regex: '[a-z]'
+  all:
+    - has:
+        field: value
+        kind: new_expression
+        all:
+          - has:
+              field: constructor
+              regex: '^Map$'
+          - has:
+              field: arguments
+              has:
+                kind: array
+    - inside:
+        kind: lexical_declaration
+        has:
+          field: kind
+          regex: '^const$'
+        any:
+          - inside:
+              kind: program
+          - inside:
+              kind: export_statement
+              inside:
+                kind: program

@@ -1,0 +1,9 @@
+id: no-lowercase-context
+valid:
+  - |
+    const CONTEXT = createContext<Theme>(fallback);
+invalid:
+  - |
+    const ThemeContext = createContext<Theme>(fallback);
+  - |
+    export const themeContext = React.createContext<Theme | null>(null);

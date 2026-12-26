@@ -1,0 +1,29 @@
+id: no-tv-without-defaults
+language: tsx
+severity: error
+message: "A `tv` with `variants` has no `defaultVariants`: set the variant each one takes when none is given."
+note: |
+  Variants are `tailwind-variants`' `tv`, hung off the component as a static
+  (`Button.variant = tv({ … })`), with `defaultVariants` naming the value of every variant, so a
+  bare `<Button />` renders as intended.
+rule:
+  kind: object
+  inside:
+    kind: arguments
+    inside:
+      kind: call_expression
+      has:
+        field: function
+        regex: '^tv$'
+  all:
+    - has:
+        kind: pair
+        has:
+          field: key
+          regex: '^variants$'
+    - not:
+        has:
+          kind: pair
+          has:
+            field: key
+            regex: '^defaultVariants$'

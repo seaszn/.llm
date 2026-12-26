@@ -1,0 +1,90 @@
+id: no-misordered-member
+language: tsx
+severity: error
+message: "`$NAME` comes after a later kind of member: a class reads its fields, its constructor, its getters, its private helpers, its operations, then its static factory."
+note: |
+  A class reads top down: its fields (state, declared at the top and assigned in the constructor),
+  its constructor, its getters and setters, its private methods, its public methods, and last its
+  static functions (`public static load(directory)`). Move this member above the first member of
+  a later kind. A field holding an arrow function, for a framework to call detached, goes anywhere.
+utils:
+  field:
+    kind: public_field_definition
+    not:
+      has:
+        field: value
+        any:
+          - kind: arrow_function
+          - kind: function_expression
+  constructor:
+    kind: method_definition
+    has:
+      field: name
+      regex: '^constructor$'
+  getter:
+    kind: method_definition
+    regex: '^((public|private|protected|override)\s+)*(get|set)\s+[\w\[]'
+    not:
+      regex: '^((public|private|protected)\s+)?static\s'
+  helper:
+    kind: method_definition
+    has:
+      kind: accessibility_modifier
+      regex: '^private$'
+    not:
+      any:
+        - matches: constructor
+        - matches: getter
+        - regex: '^((public|private|protected)\s+)?static\s'
+  operation:
+    kind: method_definition
+    not:
+      any:
+        - matches: constructor
+        - matches: getter
+        - matches: helper
+        - regex: '^((public|private|protected)\s+)?static\s'
+  factory:
+    kind: method_definition
+    regex: '^((public|private|protected)\s+)?static\s'
+rule:
+  inside:
+    kind: class_body
+  has:
+    field: name
+    pattern: $NAME
+  any:
+    - matches: field
+      follows:
+        stopBy: end
+        any:
+          - matches: constructor
+          - matches: getter
+          - matches: helper
+          - matches: operation
+          - matches: factory
+    - matches: constructor
+      follows:
+        stopBy: end
+        any:
+          - matches: getter
+          - matches: helper
+          - matches: operation
+          - matches: factory
+    - matches: getter
+      follows:
+        stopBy: end
+        any:
+          - matches: helper
+          - matches: operation
+          - matches: factory
+    - matches: helper
+      follows:
+        stopBy: end
+        any:
+          - matches: operation
+          - matches: factory
+    - matches: operation
+      follows:
+        stopBy: end
+        matches: factory

@@ -11,14 +11,13 @@ On top of `frameworks/react.md`.
   what loaders read), each with its `index` and `types`. Its resource route, if any, is its
   `route.ts`.
 - `routes.ts` assembles the routes: the file-based ones under `app/routes` and each concept's
-  `route.ts` by an explicit `route()`. It ends in `satisfies RouteConfig`.
+  `route.ts` by an explicit `route()`.
 - `root.tsx` exports `Layout`, the default `App` (an `<Outlet />`) and `ErrorBoundary`.
 
 ## Route modules
 
-- A route exports the framework's functions by their names (`loader`, `action`, `meta`,
-  `shouldRevalidate`) as function declarations, typed with the generated `Route.*Args` from
-  `./+types/<route>`; `react-router typegen` runs before `tsc`.
+- A route's functions (`loader`, `action`, `meta`, `shouldRevalidate`) are typed with the generated
+  `Route.*Args` from `./+types/<route>`; `react-router typegen` runs before `tsc`.
 - What a request needs comes from the router context (`context.get(sessionContext)`), never a
   module-level singleton.
 - A loader returns an object of named fields: what the page shows, shaped for it.
@@ -31,6 +30,6 @@ On top of `frameworks/react.md`.
 ## Cookies and sessions
 
 - A cookie is a `createCookie` instance in the concept's `server/cookie.ts`, named for what it holds
-  (`themeCookie`); its name on the wire is `__<app>_<thing>`.
+  (`themeCookie`).
 - A page that must follow the server's state revalidates through `useRevalidator`, from a hook that
   listens for it (server-sent events), not by polling.

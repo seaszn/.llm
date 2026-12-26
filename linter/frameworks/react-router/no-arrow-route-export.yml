@@ -1,0 +1,24 @@
+id: no-arrow-route-export
+language: tsx
+severity: error
+message: "`$NAME` is exported as a constant: export the route's functions as function declarations, `export async function $NAME(…)`."
+note: |
+  A route exports the framework's functions by their names (`loader`, `action`, `meta`,
+  `shouldRevalidate`) as function declarations, typed with the generated `Route.*Args` from
+  `./+types/<route>`: `export async function loader({ context }: Route.LoaderArgs)`.
+rule:
+  kind: variable_declarator
+  has:
+    field: name
+    regex: '^(loader|action|clientLoader|clientAction|meta|links|headers|shouldRevalidate|middleware|clientMiddleware)$'
+    pattern: $NAME
+  all:
+    - has:
+        field: value
+        any:
+          - kind: arrow_function
+          - kind: function_expression
+  inside:
+    kind: lexical_declaration
+    inside:
+      kind: export_statement

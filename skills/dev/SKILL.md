@@ -8,7 +8,9 @@ description: The owner's coding style and conventions, independent of any projec
 
 How the owner writes code. Write new code so it already looks like this. This file holds what is
 true in any language; the file of the language at hand gives its forms, and a framework's file
-what the framework adds. A project's own rules (its `AGENTS.md` or `CLAUDE.md`) come on top of all of them.
+what the framework adds. A project's own rules (its `AGENTS.md` or `CLAUDE.md`) come on top of all
+of them. What a lint rule checks is written in none of them: the rules run on each file you edit,
+and each message says the fix.
 
 ## Languages and frameworks
 
@@ -50,8 +52,7 @@ This skill comes from the `seaszn/.llm` repo: in Claude Code the `seaszn` plugin
 - A concept with parts of its own is a folder: its `index` holds the main type, and each part is a
   file beside it, named for that part (`language/index.ts`, `language/writer.ts`,
   `language/virtual.ts`).
-- A type lives next to what uses it. No category files (`constants`, `helpers`, `models`) that
-  gather unrelated things by kind; the language's file says where its shared declarations go.
+- A type lives next to what uses it; the language's file says where its shared declarations go.
 - Files are nouns, the thing they hold, never a verb: an action is a method of the type it acts on.
 - Utilities are types or traits in a `utils` file of the module that uses them, never stray
   functions at the bottom of an unrelated file.
@@ -106,8 +107,6 @@ Then, whatever the convention:
   (`typechecked`, `named`, `found`, `started`). A loop or callback parameter is the singular of its
   collection (`diagnostic` in `diagnostics`). Abbreviations only where the platform itself uses them
   (`ts`, `cwd`, `args`).
-- Banned as vague: `helpers` (they are utils), `manager`, `data` and `info` as a whole name,
-  `render` or `to_text` for what the language's text trait does.
 - A rename covers everything: paths, docs, tests, labels and local variables. Grep for leftovers.
 
 ## Whitespace and layout
@@ -135,17 +134,25 @@ the exact line that is wrong.
 - **Almost no comments in code.** A name, a type, a test or a lint rule says it instead. Two kinds
   stay:
   - a why the code can't show and nothing else can carry: an outside constraint or a workaround
-    (`// Closed however the run ends, so the next build can write its file again.`). At most 2–3
-    lines, about the code as it is now, never the history of a decision;
+    (`// Closed however the run ends, so the next build can write its file again.`), about the
+    code as it is now, never the history of a decision;
   - a comment that is the product itself, such as doc comments a project generates its API docs
     from. The project's own rules decide there.
 - **When code breaks a convention the linter misses, add the rule in the same change**, then fix
-  the code until the lint passes. The language's file names its linter and how to add a rule.
+  the code until the lint passes. Prefer the language's own linter (clippy for Rust); what it
+  can't express is an ast-grep rule.
+- **An ast-grep rule** is one file in the `seaszn/.llm` repo for every project, laid out like this
+  skill: `linter/languages/<language>/no-<thing>.yml` or `linter/frameworks/<framework>/…`, with
+  a test of what it catches and lets through in `linter/tests/<id>-test.yml`; never in the installed copy under `${CLAUDE_PLUGIN_ROOT}`, which an update overwrites. A rule for
+  one project goes in that project's own `sgconfig.yml` rule dirs.
 - **Rule messages let an agent fix the code without any other context**: what is wrong, which
   convention it breaks and the fix, using the real names from the code. If a message needs
   explaining, rewrite the message.
 - **Every rule is an error, not a warning.** Prefer rules with a safe automatic fix.
-- **A suppression is a comment too.** Each one names its rule and gives a reason. If a rule needs
-  suppressing often, change the rule.
+- **A suppression is a comment too.** Each one names its rule and gives a reason: an ast-grep
+  exception is a `// ast-grep-ignore: <id>` on the line above, with the reason; one true in every
+  project is an `ignores` entry in the rule's file. If a rule needs suppressing often, change it.
 - **Before calling code done, lint what changed** and fix the code, not the rule, unless the rule
-  itself is wrong.
+  itself is wrong: the hook runs the ast-grep rules on each file Claude edits; for a whole project
+  run `ast-grep scan -c "${CLAUDE_PLUGIN_ROOT}/sgconfig.yml"` from its root, and with
+  `--update-all` to apply the rules' fixes, again until it changes nothing.

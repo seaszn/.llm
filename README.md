@@ -4,9 +4,10 @@ The base setup for every project, shipped as a Claude Code plugin (`seaszn`) fro
 marketplace:
 
 - `skills/dev`: the coding style, with a file per language and framework.
-- `linter/`: ast-grep rules for the conventions clippy can't check, each with a test in
-  `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust file and `Cargo.toml` Claude edits
-  and hands the findings back to it.
+- `linter/`: ast-grep rules for the conventions clippy can't check, and TypeScript's, each with a
+  test in `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust and TypeScript file and
+  `Cargo.toml` Claude edits and hands the findings back to it. The skill holds only what no rule
+  can check.
 - `AGENTS.md`: the instructions every agent reads, pointing at the skill and the lint.
 - `githooks/pre-commit`: the same lint on every commit, whichever agent or person wrote it.
 
@@ -20,16 +21,17 @@ marketplace:
 
 | Language / framework     | Engineering | Linting                                                     |
 | ------------------------ | ----------- | ----------------------------------------------------------- |
-| Any language             | yes         | no                                                          |
-| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 18 ast-grep rules in `linter/rust/`           |
-| TypeScript, JavaScript   | yes         | yes: 3 ast-grep layout rules in `linter/typescript/`        |
-| React                    | yes         | yes: 3 ast-grep rules on hooks in `linter/typescript/`      |
-| React Router (framework) | yes         | no                                                          |
-| React Native             | yes         | no                                                          |
+| Any language             | yes         | through each language's rules                               |
+| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 19 ast-grep rules in `linter/languages/rust/` |
+| TypeScript, JavaScript   | yes         | yes: 17 ast-grep rules in `linter/languages/typescript/`    |
+| React                    | yes         | yes: 8 ast-grep rules in `linter/frameworks/react/`         |
+| React Router (framework) | yes         | yes: 3 ast-grep rules in `linter/frameworks/react-router/`  |
+| React Native             | yes         | yes: 2 ast-grep rules in `linter/frameworks/react-native/`  |
 
 `agents/` and `commands/` exist but are empty: no subagents or slash commands yet.
 
-Rule ids name what they forbid: `no-<thing>`, in `linter/<language>/<id>.yml`, tested in
+Rule ids name what they forbid: `no-<thing>`. A rule lives where the skill's file for it does:
+`linter/languages/<language>/<id>.yml` or `linter/frameworks/<framework>/<id>.yml`, tested in
 `linter/tests/<id>-test.yml`.
 
 ## Install

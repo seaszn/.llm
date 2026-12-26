@@ -1,0 +1,31 @@
+id: no-untyped-reduce
+language: tsx
+severity: error
+message: "A `reduce` from `{}` or `[]` doesn't give its result type: `reduce<Record<string, Field>>(…, {})`."
+note: |
+  A record or a list built from a list is a `reduce` with its result type given as its type
+  argument, so the empty start value isn't typed `{}` or `never[]`:
+  `fields.reduce<Record<string, Field>>((named, field) => {` … `}, {});`.
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: member_expression
+    has:
+      field: property
+      regex: '^reduce(Right)?$'
+  all:
+    - not:
+        has:
+          field: type_arguments
+          kind: type_arguments
+    - has:
+        field: arguments
+        has:
+          nthChild:
+            position: 1
+            reverse: true
+          any:
+            - kind: object
+            - kind: array
+          regex: '^(\{\s*\}|\[\s*\])$'

@@ -1,0 +1,25 @@
+id: no-lowercase-table
+valid:
+  - |
+    const DECODERS = new Map([
+        ["json", decodeJson]
+    ]);
+  - |
+    export const EMITTERS = new Map<string, Emitter>([
+        ["json", emitJson]
+    ]);
+  - |
+    const cache = new Map<string, string>();
+  - |
+    function build() {
+        const seen = new Map([[1, 2]]);
+    }
+invalid:
+  - |
+    const decoders = new Map([
+        ["json", decodeJson]
+    ]);
+  - |
+    export const Emitters = new Map<string, Emitter>([
+        ["json", emitJson]
+    ]);

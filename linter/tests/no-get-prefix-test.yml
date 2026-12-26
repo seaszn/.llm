@@ -1,0 +1,29 @@
+id: no-get-prefix
+valid:
+  - |
+    impl Ast<'_> {
+        pub fn span(&self) -> Span {
+            self.span
+        }
+    }
+  - |
+    impl Bindings {
+        pub fn get_mut(&mut self, name: &str) -> Option<&mut Binding> {
+            self.map.get_mut(name)
+        }
+    }
+  - |
+    fn get_config() -> Config {
+        Config::default()
+    }
+invalid:
+  - |
+    impl Ast<'_> {
+        pub fn get_span(&self) -> Span {
+            self.span
+        }
+    }
+  - |
+    trait Node {
+        fn get_id(&self) -> usize;
+    }

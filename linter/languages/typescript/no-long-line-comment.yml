@@ -1,0 +1,20 @@
+id: no-long-line-comment
+language: tsx
+severity: error
+message: "A comment of more than three lines: say it in three at most."
+note: |
+  A comment is at most three lines: one why the code can't show, about the code as it is now,
+  never the history of a decision. Cut what the names, types and tests already say; never split it
+  into blocks.
+utils:
+  line:
+    kind: comment
+    regex: '^//'
+rule:
+  matches: line
+  follows:
+    matches: line
+    follows:
+      matches: line
+      follows:
+        matches: line

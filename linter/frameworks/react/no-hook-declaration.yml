@@ -1,0 +1,13 @@
+id: no-hook-declaration
+language: tsx
+severity: error
+message: "`$NAME` is a hook declared as a function: make it an arrow-function constant, `export const $NAME = (…) => { … };`."
+note: |
+  A hook is an arrow-function constant `use<Thing>` in its concept's `hook.ts` (or `hooks/`), as a
+  component is a function declaration: the form tells one from the other.
+rule:
+  kind: function_declaration
+  has:
+    field: name
+    regex: '^use[A-Z]'
+    pattern: $NAME

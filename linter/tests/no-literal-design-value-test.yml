@@ -1,0 +1,15 @@
+id: no-literal-design-value
+valid:
+  - |
+    <div className="z-dialog bg-surface rounded-lg" />;
+  - |
+    <div className="bg-[var(--surface)] w-[300px]" />;
+invalid:
+  - |
+    <div className="fixed z-[51]" />;
+  - |
+    <div className={cn("p-2", active && "bg-[#1e1e1e]")} />;
+  - |
+    const variant = tv({
+        base: `hover:text-[13px] ${size}`
+    });

@@ -1,0 +1,19 @@
+id: no-inline-options
+language: tsx
+severity: error
+message: "An object passed to a call is written on one line: break it onto lines of its own, one property per line."
+note: |
+  An object argument opens on the call's line and puts each property on a line of its own:
+  `redirect(to, {` / `    headers` / `});`. An empty one, `{}`, stays as it is.
+rule:
+  kind: object
+  inside:
+    kind: arguments
+  not:
+    regex: '\n'
+  has:
+    any:
+      - kind: pair
+      - kind: shorthand_property_identifier
+      - kind: spread_element
+      - kind: method_definition

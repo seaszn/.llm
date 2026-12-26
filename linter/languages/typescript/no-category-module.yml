@@ -1,0 +1,19 @@
+id: no-category-module
+language: tsx
+severity: error
+message: A file is named for the concept it holds, not for a kind of thing.
+note: |
+  No category files (`constants.ts`, `helpers.ts`, `models.ts`, `common.ts`, `misc.ts`): a type or
+  a constant lives in the file of what uses it. A module's shared types are its `types.ts`, and its
+  shared machinery a type in its `utils.ts` (`helpers.ts` and `util.ts` are `utils.ts`).
+rule:
+  kind: program
+files:
+  - '**/constants.ts'
+  - '**/consts.ts'
+  - '**/models.ts'
+  - '**/common.ts'
+  - '**/misc.ts'
+  - '**/helpers.ts'
+  - '**/helper.ts'
+  - '**/util.ts'

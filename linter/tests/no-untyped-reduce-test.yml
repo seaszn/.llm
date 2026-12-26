@@ -1,0 +1,15 @@
+id: no-untyped-reduce
+valid:
+  - |
+    const named = fields.reduce<Record<string, Field>>((named, field) => {
+        return { ...named, [field.name]: field };
+    }, {});
+  - |
+    const total = values.reduce((sum, value) => sum + value, 0);
+invalid:
+  - |
+    const named = fields.reduce((named, field) => {
+        return { ...named, [field.name]: field };
+    }, {});
+  - |
+    const all = lists.reduce((all, list) => all.concat(list), []);

@@ -1,0 +1,42 @@
+id: no-implicit-visibility
+valid:
+  - |
+    class Project {
+        private _directory: string;
+        public static readonly NAME = "project";
+
+        private constructor(directory: string) {
+            this._directory = directory;
+        }
+
+        public get directory() {
+            return this._directory;
+        }
+
+        public static load(directory: string) {
+            return new Project(directory);
+        }
+    }
+  - |
+    const handlers = {
+        run() {}
+    };
+invalid:
+  - |
+    class Project {
+        directory: string;
+    }
+  - |
+    class Project {
+        constructor() {}
+    }
+  - |
+    class Project {
+        get files() {
+            return [];
+        }
+    }
+  - |
+    class Project {
+        static load() {}
+    }

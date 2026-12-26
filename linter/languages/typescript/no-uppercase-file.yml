@@ -1,0 +1,13 @@
+id: no-uppercase-file
+language: tsx
+severity: error
+message: A TypeScript file's path is lower case, its folders' names and its own, words joined by `-`.
+note: |
+  Files and folders are named for what they hold, in lower case: `project.ts` holds `Project`, and
+  a component's file is its name in kebab-case, `alert-dialog.tsx` for `AlertDialog`. Rename the
+  file or folder and its imports.
+rule:
+  kind: program
+files:
+  - '**/*[A-Z]*.ts'
+  - '**/*[A-Z]*.tsx'

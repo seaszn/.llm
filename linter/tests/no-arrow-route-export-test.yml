@@ -1,0 +1,19 @@
+id: no-arrow-route-export
+valid:
+  - |
+    export async function loader({ context }: Route.LoaderArgs) {
+        return { session: context.get(sessionContext) };
+    }
+  - |
+    const action = 1;
+  - |
+    export const loader = Http.loader({
+        _get
+    });
+invalid:
+  - |
+    export const loader = async ({ context }: Route.LoaderArgs) => {
+        return {};
+    };
+  - |
+    export const meta: Route.MetaFunction = () => [];

@@ -1,0 +1,11 @@
+id: no-literal-design-value
+language: tsx
+severity: error
+message: "A class writes a design value as a literal (`z-[51]`, `bg-[#fff]`): use the theme's class or the CSS variable the root stylesheet defines."
+note: |
+  Design values (colours, z-indices, radii, font sizes) are the CSS variables the root stylesheet
+  defines, reached through the theme's classes (`z-dialog`, `bg-surface`) or the variable itself
+  (`bg-[var(--surface)]`), never a number or a colour in an arbitrary value.
+rule:
+  kind: string_fragment
+  regex: '(^|[\s:!])-?(z|rounded(-[a-z]+)?|bg|text|border(-[a-z]+)?|ring(-[a-z]+)?|outline|fill|stroke|from|via|to|shadow|decoration|accent|caret|divide|placeholder)-\[(#|\d|\.\d|rgb|hsl|oklch)'

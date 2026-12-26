@@ -1,0 +1,48 @@
+id: no-unhugged-callback
+language: tsx
+severity: error
+message: "A callback that opens a call's arguments starts on its own line: start it on the call's line and close it with the arguments after it, `}, [deps]);`, or alone, `));`."
+note: |
+  A function with a block body that is a call's first argument starts on the call's line, and the
+  arguments after it follow its closing brace on one line: `useCallback((from, to) => {` …
+  `}, [pointed]);`, `reduce((fields, [name]) => {` … `}, {});`. An arrow function that is the only
+  argument does whatever its body: `map((name) => new Target(` … `));`. `ast-grep scan --update-all`
+  fixes it.
+rule:
+  kind: arguments
+  regex: '^\(\s*\n'
+  all:
+    - any:
+        - pattern:
+            context: f($FN, $$$REST)
+            selector: arguments
+        - pattern:
+            context: f($FN)
+            selector: arguments
+    - any:
+        - has:
+            nthChild: 1
+            any:
+              - kind: function_expression
+                regex: '\n'
+              - kind: arrow_function
+                has:
+                  field: body
+                  kind: statement_block
+                  regex: '\n'
+        # The only argument, whatever its body, where it spans lines.
+        - all:
+            - has:
+                nthChild: 1
+                kind: arrow_function
+                regex: '\n'
+            - not:
+                has:
+                  nthChild: 2
+transform:
+  AFTER:
+    replace:
+      source: $$$REST
+      replace: '^([\s\S]+?),?$'
+      by: ', $1'
+fix: ($FN$AFTER)

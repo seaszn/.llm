@@ -1,0 +1,33 @@
+id: no-vague-identifier
+language: tsx
+severity: error
+message: "`$NAME` is a name banned as vague: name it for what it holds or does."
+note: |
+  A name says what the thing is. Instead of
+    `data`, `info` as a whole name: the domain noun (`report`, `session`);
+    `helpers`: a type in the module's `utils.ts`, named for what it does;
+    `manager`: the domain noun that does the work;
+    `toText`: a `toString()` on the type.
+rule:
+  pattern: $NAME
+  regex: '^(data|info)$|(^|[a-z])([Hh]elpers|[Mm]anager|[Tt]oText)([A-Z_]|$)'
+  all:
+    - any:
+        - kind: identifier
+        - kind: type_identifier
+        - kind: property_identifier
+    - any:
+        - inside:
+            field: name
+            any:
+              - kind: variable_declarator
+              - kind: function_declaration
+              - kind: class_declaration
+              - kind: method_definition
+              - kind: public_field_definition
+              - kind: interface_declaration
+              - kind: type_alias_declaration
+              - kind: enum_declaration
+        - inside:
+            field: pattern
+            kind: required_parameter

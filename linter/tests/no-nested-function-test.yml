@@ -1,0 +1,29 @@
+id: no-nested-function
+valid:
+  - |
+    function build() {
+        const write = () => {};
+
+        write();
+    }
+  - |
+    export function Button() {
+        return <button />;
+    }
+invalid:
+  - |
+    function build() {
+        function write() {}
+
+        write();
+    }
+  - |
+    class Project {
+        public run() {
+            function spawn() {}
+        }
+    }
+  - |
+    const run = () => {
+        function spawn() {}
+    };

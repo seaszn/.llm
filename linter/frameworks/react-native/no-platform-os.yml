@@ -1,0 +1,10 @@
+id: no-platform-os
+language: tsx
+severity: error
+message: "Code branches on `Platform.OS`: give the component a file per platform, or pick the value with `Platform.select`."
+note: |
+  What differs per platform is a file per platform when the component differs (`button.ios.tsx`,
+  `button.android.tsx`), and a `Platform.select({ ios: …, android: … })` when a value does, never
+  `Platform.OS` checks spread through a body.
+rule:
+  pattern: Platform.OS

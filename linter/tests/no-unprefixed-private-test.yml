@@ -1,0 +1,27 @@
+id: no-unprefixed-private
+valid:
+  - |
+    class Project {
+        private _directory: string;
+
+        private constructor() {}
+
+        public get directory() {
+            return this._directory;
+        }
+
+        private _spawn() {}
+    }
+invalid:
+  - |
+    class Project {
+        private directory: string;
+    }
+  - |
+    class Project {
+        private spawn() {}
+    }
+  - |
+    class Project {
+        public _files: string[];
+    }

@@ -1,0 +1,10 @@
+id: no-platform-os
+valid:
+  - |
+    const padding = Platform.select({
+        ios: 12,
+        android: 8
+    });
+invalid:
+  - |
+    const padding = Platform.OS === "ios" ? 12 : 8;

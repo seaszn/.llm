@@ -1,0 +1,26 @@
+id: no-mapped-scroll-view
+language: tsx
+severity: error
+message: "A list is rendered with `map` inside a `ScrollView`: render it with a `FlatList` and a stable `keyExtractor`."
+note: |
+  A `ScrollView` renders every child at once; a list of unknown length is a `FlatList` (or the
+  project's virtualized list) with `data`, `renderItem` and a `keyExtractor` that returns an id,
+  never the index.
+rule:
+  kind: jsx_element
+  has:
+    field: open_tag
+    has:
+      field: name
+      regex: '^(Animated\.)?ScrollView$'
+  all:
+    - has:
+        kind: jsx_expression
+        has:
+          kind: call_expression
+          has:
+            field: function
+            kind: member_expression
+            has:
+              field: property
+              regex: '^map$'

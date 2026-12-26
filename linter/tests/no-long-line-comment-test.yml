@@ -1,0 +1,14 @@
+id: no-long-line-comment
+valid:
+  - |
+    // Closed however the run ends,
+    // so the next build can write
+    // its file again.
+    const closed = true;
+invalid:
+  - |
+    // One.
+    // Two.
+    // Three.
+    // Four.
+    const closed = true;

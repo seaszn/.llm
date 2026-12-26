@@ -1,0 +1,17 @@
+id: no-parent-import
+language: tsx
+severity: error
+message: "$PATH reaches up with `../`: import it through the package's root alias, `~/…`."
+note: |
+  Imports within a package go through its root alias (`~/project/…`, set under `paths` in
+  `tsconfig.json`), never `../`, so a file reads the same wherever it moves. A sibling or a child is
+  `./`.
+rule:
+  kind: string
+  pattern: $PATH
+  regex: '^["'']\.\./'
+  inside:
+    field: source
+    any:
+      - kind: import_statement
+      - kind: export_statement

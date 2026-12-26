@@ -1,0 +1,19 @@
+id: no-unprefixed-cookie
+language: tsx
+severity: error
+message: "A cookie's name on the wire is `__<app>_<thing>`: `createCookie(\"__app_theme\", …)`."
+note: |
+  A cookie is a `createCookie` instance in its concept's `server/cookie.ts`, named for what it
+  holds (`themeCookie`), its name on the wire the app's name and the thing's, after two
+  underscores.
+rule:
+  kind: string
+  regex: '^["''](?:[^_]|_[^_])'
+  inside:
+    kind: arguments
+    inside:
+      kind: call_expression
+      has:
+        field: function
+        regex: '^createCookie$'
+  nthChild: 1

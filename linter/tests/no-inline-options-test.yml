@@ -1,0 +1,17 @@
+id: no-inline-options
+valid:
+  - |
+    redirect(to, {
+        headers
+    });
+  - |
+    Object.assign({}, defaults);
+  - |
+    const options = { headers };
+invalid:
+  - |
+    redirect(to, { headers });
+  - |
+    throw data(errors, { status: 400 });
+  - |
+    new Project({ directory, ...rest });

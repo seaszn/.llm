@@ -1,0 +1,17 @@
+id: no-arrow-component
+valid:
+  - |
+    export function Button({ asChild = false, ...props }: ButtonProps) {
+        return <button {...props} />;
+    }
+  - |
+    const Toggle = forwardRef((props, ref) => <button ref={ref} />);
+  - |
+    const hide = () => setShown(false);
+invalid:
+  - |
+    export const Button = ({ asChild = false }: ButtonProps) => <button />;
+  - |
+    const Badge = function () {
+        return <span />;
+    };

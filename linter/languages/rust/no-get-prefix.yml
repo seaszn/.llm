@@ -1,0 +1,26 @@
+id: no-get-prefix
+language: rust
+severity: error
+message: "`$NAME` is an accessor named with `get_`: name it for what it returns, `$BARE`."
+note: |
+  An accessor is the field's name, with no `get_` (C-GETTER in the Rust API Guidelines):
+  `span()`, `graph()`. Only std's own `get`, `get_mut` and `get_unchecked` keep it. Rename it
+  everywhere it is called.
+rule:
+  any:
+    - kind: function_item
+    - kind: function_signature_item
+  has:
+    field: name
+    pattern: $NAME
+    regex: '^get_'
+    not:
+      regex: '^get_(mut|unchecked|unchecked_mut)$'
+  inside:
+    kind: declaration_list
+transform:
+  BARE:
+    replace:
+      source: $NAME
+      replace: '^get_'
+      by: ''

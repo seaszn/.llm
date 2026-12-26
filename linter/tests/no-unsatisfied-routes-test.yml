@@ -1,0 +1,12 @@
+id: no-unsatisfied-routes
+valid:
+  - |
+    export default [
+        ...(await flatRoutes()),
+        route("theme", "core/theme/route.ts")
+    ] satisfies RouteConfig;
+invalid:
+  - |
+    export default [
+        route("theme", "core/theme/route.ts")
+    ];

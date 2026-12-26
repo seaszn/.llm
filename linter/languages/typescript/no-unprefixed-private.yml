@@ -1,0 +1,40 @@
+id: no-unprefixed-private
+language: tsx
+severity: error
+message: "`$NAME` doesn't match its visibility: a private member's name begins with `_`, a public one's never does."
+note: |
+  Private state and private helpers carry a leading underscore (`_directory`, `_spawn()`), and what
+  outside code may read is a public getter of the same name without it (`get directory()`). A
+  private constructor is the one private member without it. Rename it everywhere it is used.
+utils:
+  member:
+    any:
+      - kind: public_field_definition
+      - kind: method_definition
+rule:
+  matches: member
+  inside:
+    kind: class_body
+  has:
+    field: name
+    kind: property_identifier
+    pattern: $NAME
+  any:
+    - all:
+        - has:
+            kind: accessibility_modifier
+            regex: '^private$'
+        - has:
+            field: name
+            regex: '^[^_]'
+        - not:
+            has:
+              field: name
+              regex: '^constructor$'
+    - all:
+        - has:
+            kind: accessibility_modifier
+            regex: '^(public|protected)$'
+        - has:
+            field: name
+            regex: '^_'

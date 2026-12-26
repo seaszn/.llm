@@ -4,8 +4,7 @@ On top of `languages/typescript.md`. What any React code follows, on the web or 
 
 ## Components
 
-- A component is an exported function declaration named for what it is (`export function Button`),
-  one per file, the file its name in kebab-case (`alert-dialog.tsx`).
+- A component is named for what it is (`Button`), one per file.
 - Its props are an exported `<Name>Props` interface, extending the element's
   (`ComponentProps<"button">`) and its variants' (`VariantProps<typeof Button.variant>`). They are
   destructured in the signature with their defaults in place (`asChild = false`), and the rest is
@@ -19,15 +18,13 @@ On top of `languages/typescript.md`. What any React code follows, on the web or 
 
 ## Hooks and context
 
-- A hook is an arrow-function constant `use<Thing>` in the concept's `hook.ts` (or `hooks/`).
+- A hook `use<Thing>` lives in the concept's `hook.ts` (or `hooks/`).
 - An effect lists every value it reads and returns its cleanup (`return () => events.close()`).
 - A value read outside render (in a handler or a guard) is a `ref`, not state.
-- A context is a module-level `CONTEXT = createContext<Thing>(…)`, with a `<Thing>Provider`
-  component and a `use<Thing>` hook beside it in the concept's `index`; its type in `types.ts`.
+- A context, `createContext<Thing>(…)`, has a `<Thing>Provider` component and a `use<Thing>` hook
+  beside it in the concept's `index`; its type in `types.ts`.
 
 ## Styling
 
-- Tailwind classes, merged with the project's `cn`. Variants are `tailwind-variants`' `tv`, with
-  `defaultVariants` set.
-- Design values (colours, z-indices, radii) are the CSS variables the root stylesheet defines, never
-  a literal in a class (`z-[51]`).
+- Tailwind classes, merged with the project's `cn`. Variants are `tailwind-variants`' `tv`.
+- Design values (colours, z-indices, radii) are the CSS variables the root stylesheet defines.

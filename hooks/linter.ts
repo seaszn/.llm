@@ -13,20 +13,20 @@ const scan = async (cwd: string, file: string) => {
         return spawnSync(["ast-grep", ...args].map((arg) => `"${arg}"`).join(" "), {
             cwd: cwd,
             encoding: "utf8",
-            shell: true,
+            shell: true
         });
     }
 
     return spawnSync("ast-grep", args, {
         cwd: cwd,
-        encoding: "utf8",
+        encoding: "utf8"
     });
 }
 
 const main = async () => {
     const file = __input.tool_input.file_path;
 
-    if (!file || !(file.endsWith(".rs") || path.basename(file) === "Cargo.toml")) {
+    if (!file || !(/\.(rs|tsx?)$/.test(file) || path.basename(file) === "Cargo.toml")) {
         return undefined;
     }
 

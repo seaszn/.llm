@@ -1,0 +1,20 @@
+id: no-nested-function
+language: tsx
+severity: error
+message: "`$NAME` is a function declared inside another: make it a private method of the type, or move it to the module's `utils`."
+note: |
+  Behaviour belongs to the type it acts on: a helper is a private method (`private _spawn()`) of
+  the class that uses it, or a static of a type in the module's `utils`, never a function declared
+  inside a function body. A component or hook keeps its handlers as `const` arrow functions.
+rule:
+  kind: function_declaration
+  has:
+    field: name
+    pattern: $NAME
+  inside:
+    stopBy: end
+    any:
+      - kind: function_declaration
+      - kind: function_expression
+      - kind: arrow_function
+      - kind: method_definition

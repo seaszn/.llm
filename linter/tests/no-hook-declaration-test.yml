@@ -1,0 +1,13 @@
+id: no-hook-declaration
+valid:
+  - |
+    export const useTheme = () => {
+        return useContext(CONTEXT);
+    };
+  - |
+    export function Button() {}
+invalid:
+  - |
+    export function useTheme() {
+        return useContext(CONTEXT);
+    }

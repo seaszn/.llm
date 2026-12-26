@@ -1,0 +1,13 @@
+id: no-mapped-scroll-view
+valid:
+  - |
+    <FlatList data={items} renderItem={renderItem} keyExtractor={(item) => item.id} />;
+  - |
+    <ScrollView>
+        <Text>{lines.join("\n")}</Text>
+    </ScrollView>;
+invalid:
+  - |
+    <ScrollView>
+        {items.map((item) => <Row key={item.id} item={item} />)}
+    </ScrollView>;

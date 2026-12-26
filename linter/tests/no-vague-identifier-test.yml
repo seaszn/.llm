@@ -1,0 +1,23 @@
+id: no-vague-identifier
+valid:
+  - |
+    const { data } = useQuery(query);
+  - |
+    const report = load(data);
+  - |
+    const columnHelper = createColumnHelper<Row>();
+  - |
+    class Session {
+        public metadata: string;
+    }
+invalid:
+  - |
+    const data = load(file);
+  - |
+    function info(file: string) {}
+  - |
+    class SessionManager {}
+  - |
+    const stringHelpers = {};
+  - |
+    function load(data: string) {}

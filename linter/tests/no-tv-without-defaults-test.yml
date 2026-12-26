@@ -1,0 +1,28 @@
+id: no-tv-without-defaults
+valid:
+  - |
+    Button.variant = tv({
+        base: "inline-flex",
+        variants: {
+            size: {
+                sm: "h-8"
+            }
+        },
+        defaultVariants: {
+            size: "sm"
+        }
+    });
+  - |
+    Card.variant = tv({
+        base: "rounded-lg"
+    });
+invalid:
+  - |
+    Button.variant = tv({
+        base: "inline-flex",
+        variants: {
+            size: {
+                sm: "h-8"
+            }
+        }
+    });

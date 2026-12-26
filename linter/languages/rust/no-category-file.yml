@@ -1,0 +1,22 @@
+id: no-category-file
+language: rust
+severity: error
+message: A file is named for the concept it holds, not for a kind of thing.
+note: |
+  No category files (`options.rs`, `types.rs`, `constants.rs`, `models.rs`, `common.rs`,
+  `misc.rs`): a type, a constant or a function lives in the file of what uses it, an options
+  struct next to the function that takes it, and a concept with several parts is a folder whose
+  `mod.rs` re-exports its main type. Shared machinery is a trait or a struct in the module's
+  `utils.rs` (`helpers.rs` and `util.rs` are `utils.rs`).
+rule:
+  kind: source_file
+files:
+  - '**/options.rs'
+  - '**/types.rs'
+  - '**/constants.rs'
+  - '**/consts.rs'
+  - '**/models.rs'
+  - '**/common.rs'
+  - '**/misc.rs'
+  - '**/helpers.rs'
+  - '**/util.rs'

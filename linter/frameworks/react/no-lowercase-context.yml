@@ -1,0 +1,21 @@
+id: no-lowercase-context
+language: tsx
+severity: error
+message: "`$NAME` holds a context: name it in SCREAMING_CASE, as a module-level constant, `CONTEXT`."
+note: |
+  A context is a module-level `const CONTEXT = createContext<Thing>(…)`, with a `<Thing>Provider`
+  component and a `use<Thing>` hook beside it in the concept's `index`, its type in `types.ts`.
+  Rename it everywhere it is used.
+rule:
+  kind: variable_declarator
+  has:
+    field: name
+    pattern: $NAME
+    regex: '[a-z]'
+  all:
+    - has:
+        field: value
+        kind: call_expression
+        has:
+          field: function
+          regex: '^(React\.)?createContext$'

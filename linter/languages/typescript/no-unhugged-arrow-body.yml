@@ -1,0 +1,30 @@
+id: no-unhugged-arrow-body
+language: tsx
+severity: error
+message: "An arrow function's body that opens a bracket starts on the line after `=>`: start it on the arrow's line, `(name) => new Target(`."
+note: |
+  A body whose first line opens a bracket (a call, an object, an array) starts on the line of its
+  `=>`, and its lines sit one level in from the arrow's: `(name) => new Target(` … `)`. A chain or a
+  condition may follow on the next line. `ast-grep scan --update-all` fixes it.
+rule:
+  kind: arrow_function
+  pattern: $ARROW
+  regex: '^[^\n]*=>[ \t]*\r?\n'
+  has:
+    field: body
+    regex: '^[^\n]*[\(\[\{`]\s*\n'
+    not:
+      kind: statement_block
+# Every line after the arrow's first is its body's, a level further in than it belongs.
+transform:
+  DEDENTED:
+    replace:
+      source: $ARROW
+      replace: "\n    "
+      by: "\n"
+  JOINED:
+    replace:
+      source: $DEDENTED
+      replace: '^([^\n]*?=>)[ \t]*\r?\n[ \t]*'
+      by: '$1 '
+fix: $JOINED

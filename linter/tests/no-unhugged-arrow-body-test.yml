@@ -1,0 +1,27 @@
+id: no-unhugged-arrow-body
+valid:
+  - |
+    const found = TA.map((name) => new Target(
+        name,
+        1
+    ));
+  - |
+    const times = (slower: number, faster: number) =>
+        slower !== undefined && faster ? slower / faster : undefined;
+  - |
+    const ids = (text: string) =>
+        text
+            .split(",")
+            .map((id) => id.trim());
+invalid:
+  - |
+    const found = (name: string) =>
+        new Target(
+            name,
+            1
+        );
+  - |
+    const tsconfig = (include: string[]): string =>
+        JSON.stringify({
+            include
+        });

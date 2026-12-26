@@ -1,0 +1,25 @@
+id: no-arrow-component
+language: tsx
+severity: error
+message: "`$NAME` is a component declared as an arrow function: write it as a function declaration, `export function $NAME(…)`."
+note: |
+  A component is an exported function declaration named for what it is (`export function Button`),
+  one per file, its props an exported `<Name>Props` interface destructured in the signature with
+  their defaults in place.
+rule:
+  kind: variable_declarator
+  has:
+    field: name
+    regex: '^[A-Z]'
+    pattern: $NAME
+  all:
+    - has:
+        field: value
+        any:
+          - kind: arrow_function
+          - kind: function_expression
+        has:
+          stopBy: end
+          any:
+            - kind: jsx_element
+            - kind: jsx_self_closing_element

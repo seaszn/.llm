@@ -1,0 +1,69 @@
+id: no-misordered-member
+valid:
+  - |
+    class Project {
+        private _directory: string;
+
+        private constructor(directory: string) {
+            this._directory = directory;
+        }
+
+        public get directory() {
+            return this._directory;
+        }
+
+        private _spawn() {}
+
+        public run() {}
+
+        public static load(directory: string) {
+            return new Project(directory);
+        }
+    }
+  - |
+    class Prelude {
+        private static _read() {}
+
+        public static patch() {}
+    }
+  - |
+    class Plugin {
+        public create() {}
+
+        public onChange = () => {};
+    }
+invalid:
+  - |
+    class Project {
+        public run() {}
+
+        private _directory: string;
+    }
+  - |
+    class Project {
+        public get directory() {
+            return "";
+        }
+
+        public constructor() {}
+    }
+  - |
+    class Project {
+        public run() {}
+
+        private _spawn() {}
+    }
+  - |
+    class Project {
+        public static load() {}
+
+        public run() {}
+    }
+  - |
+    class Project {
+        private _spawn() {}
+
+        public get files() {
+            return [];
+        }
+    }

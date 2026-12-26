@@ -1,0 +1,18 @@
+id: no-unsatisfied-routes
+language: tsx
+severity: error
+message: "`routes.ts` doesn't check its routes: end its default export in `satisfies RouteConfig`."
+note: |
+  `routes.ts` assembles the routes, the file-based ones under `app/routes` and each concept's
+  `route.ts` by an explicit `route()`, and checks them against the framework's type:
+  `export default [` … `] satisfies RouteConfig;`.
+rule:
+  kind: program
+  not:
+    has:
+      stopBy: end
+      kind: satisfies_expression
+      has:
+        regex: '^RouteConfig$'
+files:
+  - '**/routes.ts'

@@ -1,0 +1,21 @@
+id: no-implicit-visibility
+language: tsx
+severity: error
+message: "`$NAME` doesn't state its visibility: begin it with `public` or `private`."
+note: |
+  Every member of a class states who may use it: `public`, `private`, `public static`,
+  `public readonly`, the constructor too. A private member also carries a leading underscore
+  (`private _directory`).
+rule:
+  any:
+    - kind: public_field_definition
+    - kind: method_definition
+  inside:
+    kind: class_body
+  has:
+    field: name
+    kind: property_identifier
+    pattern: $NAME
+  not:
+    has:
+      kind: accessibility_modifier

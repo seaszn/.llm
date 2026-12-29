@@ -1,7 +1,7 @@
 # seaszn.llm
 
-The base setup for every project, shipped as a Claude Code plugin (`seaszn`) from its own
-marketplace:
+The base setup for every project, shipped as a Claude Code and Codex plugin (`seaszn`) from its
+own marketplace:
 
 - `skills/dev`: the coding style, with a file per language and framework.
 - `linter/`: ast-grep rules for the conventions clippy can't check, and TypeScript's, each with a
@@ -58,6 +58,22 @@ The hook needs Node 22.18 or later, which runs TypeScript as it is, and `ast-gre
 (`npm i -g @ast-grep/cli` or `cargo install ast-grep`); without ast-grep, nothing is linted. `/plugin marketplace update seaszn` picks up new pushes.
 
 To try changes before pushing: `claude --plugin-dir <path to this repo>`.
+
+### Codex
+
+Once per machine:
+
+```bash
+codex plugin marketplace add seaszn/.llm
+codex plugin add seaszn@seaszn
+```
+
+Codex reads the same `.claude-plugin/` manifests as Claude Code, and finds the skills in `skills/`.
+The lint hook doesn't run there, since Codex edits files with `apply_patch`, not `Edit` or `Write`;
+the pre-commit hook still lints every commit. `codex plugin marketplace upgrade` picks up new
+pushes.
+
+To try changes before pushing: `codex plugin marketplace add <path to this repo>`.
 
 ## Lint
 

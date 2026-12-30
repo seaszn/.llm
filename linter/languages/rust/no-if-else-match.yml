@@ -1,0 +1,63 @@
+id: no-if-else-match
+language: rust
+severity: error
+message: An `if … else` picks one of two branches on a condition, which is a `match` on it.
+note: |
+  A choice between two branches is a `match` on the condition, its arms `true =>` and `false =>`:
+  `match seen == length { true => …, false => … }`, not `if seen == length { … } else { … }`.
+  An `if` without an `else` stays: a guard, or a step taken only where it holds. An `if let … else`
+  is a `match` on what it destructures. `ast-grep scan --update-all` rewrites it, then `cargo fmt`.
+  A chain of `let`s (`if let Some(x) = a && b`) and an `else if` are no one `match`, and pass.
+rule:
+  kind: if_expression
+  all:
+    - has:
+        field: condition
+        pattern: $CONDITION
+        not:
+          kind: let_chain
+    - has:
+        field: consequence
+        pattern: $THEN
+    - has:
+        field: alternative
+        has:
+          kind: block
+          pattern: $ELSE
+  not:
+    inside:
+      kind: else_clause
+# The arms are `true` and `false` on a condition, and what it destructures and `_` on an `if let`:
+# its condition, marked with `#`, keeps the mark only where it is no `let`.
+transform:
+  MARKED:
+    replace:
+      source: $CONDITION
+      replace: '^'
+      by: '#'
+  SUBJECT:
+    replace:
+      source: $MARKED
+      replace: '^#(?:let\s+[\s\S]*?\s*=\s+)?([\s\S]*)$'
+      by: '$1'
+  DESTRUCTURED:
+    replace:
+      source: $MARKED
+      replace: '^#let\s+([\s\S]*?)\s*=\s+[\s\S]*$'
+      by: '$1'
+  FIRST:
+    replace:
+      source: $DESTRUCTURED
+      replace: '^#[\s\S]*$'
+      by: 'true'
+  OTHERWISE:
+    replace:
+      source: $MARKED
+      replace: '^#let\s[\s\S]*$'
+      by: '_'
+  SECOND:
+    replace:
+      source: $OTHERWISE
+      replace: '^#[\s\S]*$'
+      by: 'false'
+fix: 'match $SUBJECT { $FIRST => $THEN $SECOND => $ELSE }'

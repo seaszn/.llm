@@ -1,0 +1,43 @@
+id: no-forwarding-function
+language: rust
+severity: error
+message: An associated function that only calls a method of its first parameter is a detour, not a function.
+note: |
+  `fn read(lowering: &mut dyn Lowering, slot: SlotId, declared: NodeId) -> NodeId {
+  lowering.node(Load::new(slot, declared)) }` names nothing the call doesn't: write the call where
+  the function is called (`lowering.node(Load::new(slot, declared))`) and remove the function. A
+  method of `self`, a trait's function, a call that takes a closure and a body of more than that
+  one call stay.
+rule:
+  kind: function_item
+  inside:
+    kind: declaration_list
+    inside:
+      kind: impl_item
+      not:
+        has:
+          field: trait
+          regex: "."
+  not:
+    has:
+      field: parameters
+      has:
+        kind: self_parameter
+  all:
+    - has:
+        field: parameters
+        has:
+          kind: parameter
+          nthChild: 1
+          has:
+            field: pattern
+            pattern: $FIRST
+    - has:
+        field: body
+        not:
+          has:
+            stopBy: end
+            kind: closure_expression
+        any:
+          - pattern: '{ $FIRST.$METHOD($$$ARGS) }'
+          - pattern: '{ $FIRST.$METHOD($$$ARGS); }'

@@ -5,7 +5,8 @@ message: "`$NAME` doesn't match its visibility: a private member's name begins w
 note: |
   Private state and private helpers carry a leading underscore (`_directory`, `_spawn()`), and what
   outside code may read is a public getter of the same name without it (`get directory()`). A
-  private constructor is the one private member without it. Rename it everywhere it is used.
+  private constructor is the one private member without it, and an `override` keeps the name its
+  base class gives it (a Node stream's `_write`). Rename it everywhere it is used.
 utils:
   member:
     any:
@@ -38,3 +39,6 @@ rule:
         - has:
             field: name
             regex: '^_'
+        - not:
+            has:
+              kind: override_modifier

@@ -4,13 +4,22 @@ severity: error
 message: "An object passed to a call is written on one line: break it onto lines of its own, one property per line."
 note: |
   An object argument opens on the call's line and puts each property on a line of its own:
-  `redirect(to, {` / `    headers` / `});`. An empty one, `{}`, stays as it is.
+  `redirect(to, {` / `    headers` / `});`. An empty one, `{}`, stays as it is, and so does one of
+  a call that is itself an argument, which reads best on one line:
+  `cn(Alert.variant({ variant }), className)`.
 rule:
   kind: object
   inside:
     kind: arguments
   not:
-    regex: '\n'
+    any:
+      - regex: '\n'
+      - inside:
+          kind: arguments
+          inside:
+            kind: call_expression
+            inside:
+              kind: arguments
   has:
     any:
       - kind: pair

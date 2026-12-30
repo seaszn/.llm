@@ -22,7 +22,7 @@ own marketplace:
 | Language / framework     | Engineering | Linting                                                     |
 | ------------------------ | ----------- | ----------------------------------------------------------- |
 | Any language             | yes         | through each language's rules                               |
-| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 20 ast-grep rules in `linter/languages/rust/` |
+| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 21 ast-grep rules in `linter/languages/rust/` |
 | TypeScript, JavaScript   | yes         | yes: 20 ast-grep rules in `linter/languages/typescript/`    |
 | React                    | yes         | yes: 8 ast-grep rules in `linter/frameworks/react/`         |
 | React Router (framework) | yes         | yes: 3 ast-grep rules in `linter/frameworks/react-router/`  |
@@ -54,8 +54,8 @@ Once per machine:
 /plugin install llm@seaszn
 ```
 
-The hook needs Node 22.18 or later, which runs TypeScript as it is, and `ast-grep` on the `PATH`
-(`npm i -g @ast-grep/cli` or `cargo install ast-grep`); without ast-grep, nothing is linted. `/plugin marketplace update seaszn` picks up new pushes.
+The hook needs Node 22.18 or later, which runs TypeScript as it is. On first use it installs its own
+ast-grep with npm, the version of `dependencies` its rules are tested with, so none has to be on the `PATH`. `/plugin marketplace update seaszn` picks up new pushes.
 
 To try changes before pushing: `claude --plugin-dir <path to this repo>`.
 
@@ -77,5 +77,6 @@ To try changes before pushing: `codex plugin marketplace add <path to this repo>
 
 ## Lint
 
-From a project's root: `ast-grep scan -c "$SEASZN_LLM/sgconfig.yml"`. In this repo: `pnpm test`
+From a project's root: `"$SEASZN_LLM/node_modules/.bin/ast-grep" scan -c "$SEASZN_LLM/sgconfig.yml"`, after a
+`pnpm install` in the clone (the hooks install it themselves). In this repo: `pnpm test`
 runs the rules' tests.

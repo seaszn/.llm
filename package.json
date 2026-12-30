@@ -10,5 +10,8 @@
     "devDependencies": {
         "@changesets/cli": "^3.2.0",
         "@types/node": "^26.6.12"
+    },
+    "dependencies": {
+        "@ast-grep/cli": "0.51.4"
     }
 }

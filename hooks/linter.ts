@@ -1,26 +1,57 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const __config = path.join(import.meta.dirname, "..", "sgconfig.yml");
+const __root = path.join(import.meta.dirname, "..");
+const __config = path.join(__root, "sgconfig.yml");
+const __local = path.join(__root, "node_modules", ".bin", "ast-grep");
 const __input = JSON.parse(readFileSync(0, "utf8"));
 
-const scan = async (cwd: string, file: string) => {
-    const args = ["scan", "--color", "never", "-c", __config, file];
-
-    // An npm install of ast-grep is a `.cmd` on Windows, which only a shell can start.
+const run = (command: string, args: string[], cwd: string) => {
+    // An npm install of a tool is a `.cmd` on Windows, which only a shell can start; one found on the
+    // PATH stays unquoted, or the `.cmd` can't find its own folder.
     if (process.platform === "win32") {
-        return spawnSync(["ast-grep", ...args].map((arg) => `"${arg}"`).join(" "), {
+        const quoted = path.isAbsolute(command) ? `"${command}"` : command;
+
+        return spawnSync([quoted, ...args.map((arg) => `"${arg}"`)].join(" "), {
             cwd: cwd,
             encoding: "utf8",
             shell: true
         });
     }
 
-    return spawnSync("ast-grep", args, {
+    return spawnSync(command, args, {
         cwd: cwd,
         encoding: "utf8"
     });
+}
+
+// The plugin's own ast-grep, installed on first use at the version its rules are tested with, so none
+// has to be on the PATH.
+const astGrep = () => {
+    if (existsSync(__local)) {
+        return __local;
+    }
+
+    const installed = run("npm", ["install", "--omit=dev", "--no-package-lock"], __root);
+
+    if (installed.status !== 0) {
+        process.stderr.write(`The lint hook couldn't install ast-grep in ${__root}: ${installed.stderr}`);
+
+        return undefined;
+    }
+
+    return __local;
+}
+
+const scan = (cwd: string, file: string) => {
+    const command = astGrep();
+
+    if (!command) {
+        return undefined;
+    }
+
+    return run(command, ["scan", "--color", "never", "-c", __config, file], cwd);
 }
 
 const main = async () => {
@@ -37,11 +68,10 @@ const main = async () => {
         return undefined;
     }
 
-    const scanned = await scan(__input.cwd, relative)
+    const scanned = scan(__input.cwd, relative);
 
-    // shortcut: no ast-grep installed means no lint, silently; install it (`npm i -g @ast-grep/cli`) to get one.
-    if (scanned.error || /not recognized|not found/.test(scanned.stderr)) {
-        return 0;
+    if (!scanned) {
+        return 1;
     }
 
     if (scanned.status === 0) {

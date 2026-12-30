@@ -154,5 +154,6 @@ the exact line that is wrong.
   project is an `ignores` entry in the rule's file. If a rule needs suppressing often, change it.
 - **Before calling code done, lint what changed** and fix the code, not the rule, unless the rule
   itself is wrong: the hook runs the ast-grep rules on each file Claude edits; for a whole project
-  run `ast-grep scan -c "${CLAUDE_PLUGIN_ROOT}/sgconfig.yml"` from its root, and with
+  run `"${CLAUDE_PLUGIN_ROOT}/node_modules/.bin/ast-grep" scan -c "${CLAUDE_PLUGIN_ROOT}/sgconfig.yml"`
+  from its root (the hook installs that ast-grep on its first lint), and with
   `--update-all` to apply the rules' fixes, again until it changes nothing.

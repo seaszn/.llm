@@ -8,6 +8,8 @@ valid:
     Object.assign({}, defaults);
   - |
     const options = { headers };
+  - |
+    cn(Alert.variant({ variant }), className);
 invalid:
   - |
     redirect(to, { headers });

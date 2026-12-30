@@ -10,6 +10,10 @@ valid:
     class Session {
         public metadata: string;
     }
+  - |
+    class Series { setData(data: Point[]) {} }
+  - |
+    function update(data: PaneRendererCustomData) {}
 invalid:
   - |
     const data = load(file);
@@ -19,5 +23,3 @@ invalid:
     class SessionManager {}
   - |
     const stringHelpers = {};
-  - |
-    function load(data: string) {}

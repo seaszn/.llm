@@ -1,0 +1,19 @@
+id: no-inline-iterable
+language: tsx
+severity: error
+message: "This loop computes what it iterates in its own header: compute it first, in a `const` named for what it holds, and iterate that name."
+note: |
+  A `for … of` or `for … in` iterates a name, or a property of one (`bars`, `this.#rows`), never
+  a call or an expression: `const paths = readdirSync(folder, {` … `});`, then a blank line and
+  `for (const path of paths) {`. The name says what the loop walks, and the header stays one line.
+rule:
+  kind: for_in_statement
+  has:
+    field: right
+    pattern: $ITERATED
+    not:
+      any:
+        - kind: identifier
+        - kind: member_expression
+        - kind: subscript_expression
+        - kind: this

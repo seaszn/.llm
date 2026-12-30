@@ -6,7 +6,7 @@ The owner's instructions for every project, read by every agent. This file lives
 - Before writing or reviewing code, read `$SEASZN_LLM/skills/dev/SKILL.md` and the language and
   framework files it points to.
 - After editing a Rust or TypeScript file or a `Cargo.toml`, lint it from the project root and fix
-  every finding: `ast-grep scan -c "$SEASZN_LLM/sgconfig.yml" <files>`. The repo's
+  every finding: `"$SEASZN_LLM/node_modules/.bin/ast-grep" scan -c "$SEASZN_LLM/sgconfig.yml" <files>`. The repo's
   `githooks/pre-commit` runs the same check on the Rust files of every commit.
 
 A project's own `AGENTS.md` or `CLAUDE.md` comes on top of this file, and wins where they differ.

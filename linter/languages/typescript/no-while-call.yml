@@ -1,0 +1,20 @@
+id: no-while-call
+language: tsx
+severity: error
+message: "This loop's `while` condition makes a call: loop `while (true)`, make the call in the body into a `const` named for what it returns, and `break` where it ends the loop."
+note: |
+  A `while` condition reads state, it doesn't fetch it: `while (queue.length > 0)`, not
+  `while (reader.read())`. A condition runs before every pass, so the call can't move above the
+  loop: `while (true) {` / `const chunk = reader.read();` / `if (!chunk) {` / `break;` / `}` … `}`.
+  The same holds for a `do … while`.
+rule:
+  any:
+    - kind: while_statement
+    - kind: do_statement
+  has:
+    field: condition
+    has:
+      any:
+        - kind: call_expression
+        - kind: new_expression
+      stopBy: end

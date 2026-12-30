@@ -1,0 +1,25 @@
+id: no-inline-iterable
+valid:
+  - |
+    const paths = readdirSync(folder, {
+        recursive: true,
+        encoding: "utf8"
+    });
+
+    for (const path of paths) {
+        read(path);
+    }
+  - 'for (const bar of this.bars) { draw(bar); }'
+  - 'for (const key in settings) { apply(key); }'
+  - 'for (const row of table.rows[0]) { draw(row); }'
+invalid:
+  - |
+    for (const path of readdirSync(folder, {
+        recursive: true,
+        encoding: "utf8"
+    })) {
+        read(path);
+    }
+  - 'for (const [key, value] of Object.entries(settings)) { apply(key, value); }'
+  - 'for await (const chunk of stream.read()) { write(chunk); }'
+  - 'for (const bar of [...open, ...closed]) { draw(bar); }'

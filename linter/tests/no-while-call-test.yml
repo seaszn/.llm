@@ -1,0 +1,21 @@
+id: no-while-call
+valid:
+  - |
+    while (true) {
+        const chunk = reader.read();
+
+        if (!chunk) {
+            break;
+        }
+
+        write(chunk);
+    }
+  - 'while (queue.length > 0) { queue.pop(); }'
+  - 'while (!done && left > 0) { left -= 1; }'
+  - 'do { left -= 1; } while (left > 0);'
+invalid:
+  - 'while (reader.read()) { write(); }'
+  - 'while ((match = pattern.exec(text)) !== null) { found.push(match); }'
+  - 'while (!isDone(state)) { step(state); }'
+  - 'do { step(state); } while (more(state));'
+  - 'while (await next()) { step(); }'

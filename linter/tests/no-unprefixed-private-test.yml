@@ -12,6 +12,10 @@ valid:
 
         private _spawn() {}
     }
+  - |
+    class Tar extends Writable {
+        public override _write(chunk: Buffer, encoding: string, done: () => void) {}
+    }
 invalid:
   - |
     class Project {

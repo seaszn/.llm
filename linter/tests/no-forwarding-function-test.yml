@@ -1,0 +1,11 @@
+id: no-forwarding-function
+valid:
+  - 'impl Persistent { fn read(&self, lowering: &mut dyn Lowering) -> NodeId { lowering.node(self.load()) } }'
+  - 'impl Lower for Persist { fn lower(lowering: &mut dyn Lowering, call: &Call) -> Lowered { lowering.expression(call) } }'
+  - 'impl Slice { fn place(lowering: &mut dyn Lowering, at: NodeId) -> NodeId { let at = lowering.scalar(at); lowering.node(Max::new(at)) } }'
+  - 'impl Range { fn new(start: usize, end: usize) -> Self { Self { start, end } } }'
+  - 'impl Range { fn of(slot: SlotId, lowering: &mut dyn Lowering) -> NodeId { lowering.node(Load::new(slot)) } }'
+  - 'impl Declared { fn parse(attribute: &Attribute, docs: String) -> Result<Self> { attribute.parse_args_with(|input| { let owner = input.parse()?; Ok(Self { owner, docs }) }) } }'
+invalid:
+  - 'impl Persistent { pub fn read<''a>(lowering: &mut dyn Lowering<''a>, slot: SlotId, declared: NodeId) -> NodeId { lowering.node(Load::new(slot, declared)) } }'
+  - 'impl Persistent { pub fn write<''a>(lowering: &mut dyn Lowering<''a>, slot: SlotId, value: NodeId) { lowering.node(Store::new(slot, value)); } }'

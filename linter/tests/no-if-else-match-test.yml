@@ -1,0 +1,10 @@
+id: no-if-else-match
+valid:
+  - 'fn pick(seen: usize, length: usize) -> f64 { match seen == length { true => 1.0, false => f64::NAN } }'
+  - 'fn guard(held: &mut f64, seen: usize) { if seen == 0 { *held = 0.0; } }'
+  - 'fn pick(found: Option<f64>, held: bool) -> f64 { if let Some(value) = found && held { value } else { 0.0 } }'
+  - 'fn pick(a: bool, b: bool) -> u8 { if a { 1 } else if b { 2 } else { 3 } }'
+invalid:
+  - 'fn pick(seen: usize, length: usize) -> f64 { if seen == length { 1.0 } else { f64::NAN } }'
+  - 'fn step(held: &mut f64, seen: &mut usize) { if *seen == 0 { *held = 0.0; } else { *seen += 1; } }'
+  - 'fn pick(found: Option<f64>) -> f64 { if let Some(value) = found { value } else { 0.0 } }'

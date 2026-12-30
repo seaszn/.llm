@@ -22,8 +22,8 @@ own marketplace:
 | Language / framework     | Engineering | Linting                                                     |
 | ------------------------ | ----------- | ----------------------------------------------------------- |
 | Any language             | yes         | through each language's rules                               |
-| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 19 ast-grep rules in `linter/languages/rust/` |
-| TypeScript, JavaScript   | yes         | yes: 17 ast-grep rules in `linter/languages/typescript/`    |
+| Rust (and `Cargo.toml`)  | yes         | yes: clippy + 20 ast-grep rules in `linter/languages/rust/` |
+| TypeScript, JavaScript   | yes         | yes: 20 ast-grep rules in `linter/languages/typescript/`    |
 | React                    | yes         | yes: 8 ast-grep rules in `linter/frameworks/react/`         |
 | React Router (framework) | yes         | yes: 3 ast-grep rules in `linter/frameworks/react-router/`  |
 | React Native             | yes         | yes: 2 ast-grep rules in `linter/frameworks/react-native/`  |

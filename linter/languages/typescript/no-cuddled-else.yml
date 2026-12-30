@@ -1,0 +1,18 @@
+id: no-cuddled-else
+language: tsx
+severity: error
+message: "An `else` follows its `if`'s closing `}` on the same line: break the line, so `else` opens its own line at the `}`'s indent."
+note: |
+  `}` closes the `if`'s block on one line, and `else` or `else if` opens the next on the line
+  below it, at the same indent. `ast-grep scan --update-all` fixes it.
+rule:
+  kind: program
+  pattern: $FILE
+  regex: '(?m)^[ \t]*\}[ \t]*else\b'
+transform:
+  BROKEN:
+    replace:
+      source: $FILE
+      replace: '(?m)^([ \t]*)\}[ \t]*else\b'
+      by: "${1}}\n${1}else"
+fix: $BROKEN

@@ -1,0 +1,38 @@
+id: no-cuddled-else
+valid:
+  - |
+    if (position === 0) {
+        if (rest > 0) {
+            rest -= 1;
+        }
+        else if (asset.close > asset.close.lag(10)) {
+            position = 1;
+        }
+    }
+    else {
+        top = asset.close;
+    }
+  - |
+    if (rest > 0) {
+        rest -= 1;
+    }
+  - |
+    const label = "} else {";
+invalid:
+  - |
+    if (rest > 0) {
+        rest -= 1;
+    } else {
+        rest = 5;
+    }
+  - |
+    if (position === 0) {
+        if (rest > 0) {
+            rest -= 1;
+        } else if (asset.close > asset.close.lag(10)) {
+            position = 1;
+        }
+    }
+    else {
+        top = asset.close;
+    }

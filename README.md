@@ -1,6 +1,6 @@
 # seaszn.llm
 
-The base setup for every project, shipped as a Claude Code and Codex plugin (`seaszn`) from its
+The base setup for every project, shipped as a Claude Code and Codex plugin (`llm`) from its
 own marketplace:
 
 - `skills/dev`: the coding style, with a file per language and framework.
@@ -51,7 +51,7 @@ Once per machine:
 
 ```bash
 /plugin marketplace add seaszn/.llm
-/plugin install seaszn@seaszn
+/plugin install llm@seaszn
 ```
 
 The hook needs Node 22.18 or later, which runs TypeScript as it is, and `ast-grep` on the `PATH`
@@ -65,7 +65,7 @@ Once per machine:
 
 ```bash
 codex plugin marketplace add seaszn/.llm
-codex plugin add seaszn@seaszn
+codex plugin add llm@seaszn
 ```
 
 Codex reads the same `.claude-plugin/` manifests as Claude Code, and finds the skills in `skills/`.

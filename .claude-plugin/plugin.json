@@ -1,5 +1,5 @@
 {
-    "name": "seaszn",
+    "name": "llm",
     "description": "Seaszn's base setup for every project: the coding-style skill and the ast-grep rules that check it after each edit.",
     "author": {
         "name": "Seaszn",

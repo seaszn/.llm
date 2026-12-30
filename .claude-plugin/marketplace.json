@@ -8,7 +8,7 @@
     },
     "plugins": [
         {
-            "name": "seaszn",
+            "name": "llm",
             "description": "The coding-style skill and the ast-grep rules that check it after each edit.",
             "source": "./",
             "category": "productivity"

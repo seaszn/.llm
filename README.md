@@ -7,7 +7,7 @@ own marketplace:
   flow, with a file per language and framework.
 - `skills/dev`: the coding style, with a file per language and framework.
 - `linter/`: ast-grep rules for the conventions clippy can't check, and TypeScript's, each with a
-  test in `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust and TypeScript file and
+  test in `linter/tests/`. A hook (`hooks/linter/`) lints every Rust and TypeScript file and
   `Cargo.toml` Claude edits and hands the findings back to it. The skill holds only what no rule
   can check.
 - `AGENTS.md`: the instructions every agent reads, pointing at the skill and the lint.
@@ -81,5 +81,6 @@ To try changes before pushing: `codex plugin marketplace add <path to this repo>
 ## Lint
 
 From a project's root: `"$SEASZN_LLM/node_modules/.bin/ast-grep" scan -c "$SEASZN_LLM/sgconfig.yml"`, after a
-`pnpm install` in the clone (the hooks install it themselves). In this repo: `pnpm test`
+`pnpm install` in the clone (the hooks install it themselves). Each package's versions come
+from the catalog in `pnpm-workspace.yaml`. In this repo: `pnpm test`
 runs the rules' tests.

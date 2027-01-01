@@ -4,20 +4,37 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@ast-grep/cli':
+      specifier: 0.51.4
+      version: 0.51.4
+    '@changesets/cli':
+      specifier: ^3.2.0
+      version: 3.2.0
+    '@types/node':
+      specifier: ^26.6.12
+      version: 26.6.12
+
 importers:
 
   .:
-    dependencies:
-      '@ast-grep/cli':
-        specifier: 0.51.4
-        version: 0.51.4
     devDependencies:
+      '@ast-grep/cli':
+        specifier: 'catalog:'
+        version: 0.51.4
       '@changesets/cli':
-        specifier: ^3.2.0
+        specifier: 'catalog:'
         version: 3.2.0
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 'catalog:'
         version: 26.6.12
+
+  hooks/linter:
+    dependencies:
+      '@ast-grep/cli':
+        specifier: 'catalog:'
+        version: 0.51.4
 
 packages:
 

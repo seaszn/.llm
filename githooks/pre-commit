@@ -15,7 +15,7 @@ files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.rs' '*Cargo.toml'
 # to be on the PATH.
 ast_grep="$root/node_modules/.bin/ast-grep"
 if [ ! -x "$ast_grep" ]; then
-  (cd "$root" && npm install --omit=dev --no-package-lock >/dev/null) ||
+  (cd "$root" && { pnpm install --frozen-lockfile || corepack pnpm install --frozen-lockfile; } >/dev/null) ||
     { echo "pre-commit: couldn't install ast-grep in $root" >&2; exit 1; }
 fi
 

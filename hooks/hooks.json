@@ -1,12 +1,24 @@
 {
     "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node -e \"import(require('url').pathToFileURL(require('path').join(process.env.CLAUDE_PLUGIN_ROOT, 'hooks', 'workspace.ts')).href)\"",
+                        "timeout": 120,
+                        "statusMessage": "Installing the plugin's packages..."
+                    }
+                ]
+            }
+        ],
         "PostToolUse": [
             {
                 "matcher": "Edit|MultiEdit|Write",
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node -e \"import(require('url').pathToFileURL(require('path').join(process.env.CLAUDE_PLUGIN_ROOT, 'hooks', 'linter.ts')).href)\"",
+                        "command": "node -e \"import(require('url').pathToFileURL(require('path').join(process.env.CLAUDE_PLUGIN_ROOT, 'hooks', 'linter', 'index.ts')).href)\"",
                         "timeout": 30,
                         "statusMessage": "Linting with ast-grep..."
                     }

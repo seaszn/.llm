@@ -1,6 +1,6 @@
 {
     "name": "llm",
-    "description": "Seaszn's base setup for every project: the coding-style skill and the ast-grep rules that check it after each edit.",
+    "description": "Seaszn's base setup for every project: the architecture and coding-style skills, and the ast-grep rules that check it after each edit.",
     "author": {
         "name": "Seaszn",
         "url": "https://github.com/seaszn"

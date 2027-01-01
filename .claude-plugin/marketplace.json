@@ -9,7 +9,7 @@
     "plugins": [
         {
             "name": "llm",
-            "description": "The coding-style skill and the ast-grep rules that check it after each edit.",
+            "description": "The architecture and coding-style skills, and the ast-grep rules that check it after each edit.",
             "source": "./",
             "category": "productivity"
         }

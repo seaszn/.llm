@@ -3,6 +3,8 @@
 The base setup for every project, shipped as a Claude Code and Codex plugin (`llm`) from its
 own marketplace:
 
+- `skills/engineer`: the software architecture: modules, boundaries, extension points and data
+  flow, with a file per language and framework.
 - `skills/dev`: the coding style, with a file per language and framework.
 - `linter/`: ast-grep rules for the conventions clippy can't check, and TypeScript's, each with a
   test in `linter/tests/`. A hook (`hooks/linter.ts`) lints every Rust and TypeScript file and
@@ -13,11 +15,12 @@ own marketplace:
 
 ## What it covers
 
-| Area        | What it is                                                           | Where                            |
-| ----------- | -------------------------------------------------------------------- | -------------------------------- |
-| Engineering | How code is written: structure, types, naming, errors, tests, layout | `skills/dev/`                    |
-| Linting     | The conventions checked by a tool, after each edit and on commit     | `linter/`, `hooks/`, `githooks/` |
-| Agents      | Instructions every agent reads                                       | `AGENTS.md`                      |
+| Area         | What it is                                                                        | Where                            |
+| ------------ | --------------------------------------------------------------------------------- | -------------------------------- |
+| Architecture | How a system is split: variant families, composition root, choke points, builders | `skills/engineer/`               |
+| Engineering  | How code is written: structure, types, naming, errors, tests, layout              | `skills/dev/`                    |
+| Linting      | The conventions checked by a tool, after each edit and on commit                  | `linter/`, `hooks/`, `githooks/` |
+| Agents       | Instructions every agent reads                                                    | `AGENTS.md`                      |
 
 | Language / framework     | Engineering | Linting                                                     |
 | ------------------------ | ----------- | ----------------------------------------------------------- |
